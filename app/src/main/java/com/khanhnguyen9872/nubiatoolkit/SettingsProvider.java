@@ -42,6 +42,20 @@ public class SettingsProvider extends ContentProvider {
     public static final String KEY_GYRO_MULTIPLIER = "pref_gyro_multiplier";
     public static final String KEY_RAPID_FIRE_MULTIPLIER = "pref_rapid_fire_multiplier";
     public static final String KEY_MOUSE_MULTIPLIER = "pref_mouse_multiplier";
+    public static final String KEY_CAMERA_THERMAL_LIMIT = "pref_camera_thermal_limit_enabled";
+    public static final String KEY_CAMERA_PRO_MODES = "pref_camera_pro_modes_enabled";
+    public static final String KEY_GAMESPACE_EXTRA_UNLOCKS = "pref_gamespace_extra_unlocks_enabled";
+    public static final String KEY_GAMEASSIST_EXTRA_FEATURES = "pref_gameassist_extra_features_enabled";
+    public static final String KEY_SETTINGS_EXTRA_UNLOCKS = "pref_settings_extra_unlocks_enabled";
+    public static final String KEY_KEYMAP_EXTRA_UNLOCKS = "pref_keymap_extra_unlocks_enabled";
+    public static final String KEY_FACE_EXTRA = "pref_face_extra_enabled";
+    public static final String KEY_SYS_GAME_HW = "pref_sys_game_hw_enabled";
+    public static final String KEY_SYS_DISPLAY_MULTITASK = "pref_sys_display_multitask_enabled";
+    public static final String KEY_SYS_DISABLE_SECURE = "pref_sys_disable_secure_enabled";
+    public static final String KEY_SYS_MISC_BYPASS = "pref_sys_misc_bypass_enabled";
+    public static final String KEY_DOUBLEAPP_UNLOCK = "pref_doubleapp_unlock_enabled";
+    public static final String KEY_SCREENSHOT_RECORDER_BOOST = "pref_screenshot_recorder_boost_enabled";
+    public static final String KEY_COLORFULLIGHT_UNLOCK = "pref_colorfullight_unlock_enabled";
     public static final String KEY_LANGUAGE = "pref_language";
     private static final String PREF_NAME = "com.khanhnguyen9872.nubiatoolkit_preferences";
 
@@ -61,7 +75,11 @@ public class SettingsProvider extends ContentProvider {
             KEY_MACRO_MOUSE_UNLOCK, KEY_GAME_STRETCH, KEY_SPLIT_SCREEN_UNLOCK,
             KEY_CAMERA_ZOOM_SLOMO, KEY_CAMERA_LIVE_PHOTO, KEY_FACE_BRIGHTNESS,
             KEY_CUSTOM_MODE_FIX, KEY_GAMESPACE_AUTOSYNC, KEY_VOLUME_LOCK, KEY_ZRAM_24GB,
-            KEY_GYRO_MULTIPLIER, KEY_RAPID_FIRE_MULTIPLIER, KEY_MOUSE_MULTIPLIER
+            KEY_GYRO_MULTIPLIER, KEY_RAPID_FIRE_MULTIPLIER, KEY_MOUSE_MULTIPLIER,
+            KEY_CAMERA_THERMAL_LIMIT, KEY_CAMERA_PRO_MODES, KEY_GAMESPACE_EXTRA_UNLOCKS,
+            KEY_GAMEASSIST_EXTRA_FEATURES, KEY_SETTINGS_EXTRA_UNLOCKS, KEY_KEYMAP_EXTRA_UNLOCKS,
+            KEY_FACE_EXTRA, KEY_SYS_GAME_HW, KEY_SYS_DISPLAY_MULTITASK, KEY_SYS_DISABLE_SECURE,
+            KEY_SYS_MISC_BYPASS, KEY_DOUBLEAPP_UNLOCK, KEY_SCREENSHOT_RECORDER_BOOST, KEY_COLORFULLIGHT_UNLOCK
         });
         
         // Use standard context to read prefs
@@ -96,6 +114,20 @@ public class SettingsProvider extends ContentProvider {
         float gyroMultiplier = prefs.getFloat(KEY_GYRO_MULTIPLIER, 1.0f);
         float rapidFireMultiplier = prefs.getFloat(KEY_RAPID_FIRE_MULTIPLIER, 2.0f);
         float mouseMultiplier = prefs.getFloat(KEY_MOUSE_MULTIPLIER, 2.0f);
+        boolean cameraThermalLimit = prefs.getBoolean(KEY_CAMERA_THERMAL_LIMIT, false);
+        boolean cameraProModes = prefs.getBoolean(KEY_CAMERA_PRO_MODES, false);
+        boolean gameSpaceExtraUnlocks = prefs.getBoolean(KEY_GAMESPACE_EXTRA_UNLOCKS, false);
+        boolean gameAssistExtraFeatures = prefs.getBoolean(KEY_GAMEASSIST_EXTRA_FEATURES, false);
+        boolean settingsExtraUnlocks = prefs.getBoolean(KEY_SETTINGS_EXTRA_UNLOCKS, false);
+        boolean keyMapExtraUnlocks = prefs.getBoolean(KEY_KEYMAP_EXTRA_UNLOCKS, false);
+        boolean faceExtra = prefs.getBoolean(KEY_FACE_EXTRA, false);
+        boolean sysGameHw = prefs.getBoolean(KEY_SYS_GAME_HW, false);
+        boolean sysDisplayMultitask = prefs.getBoolean(KEY_SYS_DISPLAY_MULTITASK, false);
+        boolean sysDisableSecure = prefs.getBoolean(KEY_SYS_DISABLE_SECURE, false);
+        boolean sysMiscBypass = prefs.getBoolean(KEY_SYS_MISC_BYPASS, false);
+        boolean doubleAppUnlock = prefs.getBoolean(KEY_DOUBLEAPP_UNLOCK, false);
+        boolean screenshotRecorderBoost = prefs.getBoolean(KEY_SCREENSHOT_RECORDER_BOOST, false);
+        boolean colorfulLightUnlock = prefs.getBoolean(KEY_COLORFULLIGHT_UNLOCK, false);
         String language = prefs.getString(KEY_LANGUAGE, "en");
         String langCode = ("vi".equals(language) || "Tiếng Việt".equals(language)) ? "vi" : "en";
 
@@ -130,7 +162,21 @@ public class SettingsProvider extends ContentProvider {
             zram24gb ? 1 : 0,
             gyroMultiplier,
             rapidFireMultiplier,
-            mouseMultiplier
+            mouseMultiplier,
+            cameraThermalLimit ? 1 : 0,
+            cameraProModes ? 1 : 0,
+            gameSpaceExtraUnlocks ? 1 : 0,
+            gameAssistExtraFeatures ? 1 : 0,
+            settingsExtraUnlocks ? 1 : 0,
+            keyMapExtraUnlocks ? 1 : 0,
+            faceExtra ? 1 : 0,
+            sysGameHw ? 1 : 0,
+            sysDisplayMultitask ? 1 : 0,
+            sysDisableSecure ? 1 : 0,
+            sysMiscBypass ? 1 : 0,
+            doubleAppUnlock ? 1 : 0,
+            screenshotRecorderBoost ? 1 : 0,
+            colorfulLightUnlock ? 1 : 0
         });
         return cursor;
     }

@@ -25,6 +25,12 @@
     <string name="status_error_macro_disabled">⚠️ KeyMapCenter / PluginTrigger 已禁用</string>
     <string name="status_error_settings_missing">⚠️ 未找到系统设置 (com.android.settings)</string>
     <string name="status_error_settings_disabled">⚠️ 系统设置已禁用</string>
+    <string name="status_error_doubleapp_missing">⚠️ 未找到应用分身 (com.zte.cn.doubleapp)</string>
+    <string name="status_error_doubleapp_disabled">⚠️ 应用分身已禁用</string>
+    <string name="status_error_screenshot_missing">⚠️ 未找到系统截屏录屏 (com.android.ztescreenshot)</string>
+    <string name="status_error_screenshot_disabled">⚠️ 系统截屏录屏已禁用</string>
+    <string name="status_error_colorfullight_missing">⚠️ 未找到氛围灯效 (cn.nubia.colorfullight)</string>
+    <string name="status_error_colorfullight_disabled">⚠️ 氛围灯效已禁用</string>
     <string name="status_hint_enable">(请在设置中启用)</string>
     
     <!-- Feature: Global -->
@@ -33,15 +39,29 @@
     <!-- Feature: NoKill -->
     <!-- Feature Categories -->
     <string name="title_category_game_helper">游戏助手</string>
+    <string name="subtitle_category_game_helper">Scope: cn.nubia.gameassist</string>
     <string name="title_category_game_space">游戏空间</string>
+    <string name="subtitle_category_game_space">Scope: cn.nubia.gamelauncher</string>
     <string name="title_category_system">系统框架与 SystemUI</string>
-    <string name="subtitle_category_system">作用域：android 与 com.android.systemui — 首次启用需重启，同时支持陀螺仪 LcdTouchCtrl。</string>
-    <string name="title_category_settings">系统设置 (com.android.settings)</string>
-    <string name="subtitle_category_settings">作用域：设置 (com.android.settings) — 切换后请强制停止设置应用。</string>
+    <string name="subtitle_category_system">Scope: android, com.android.systemui</string>
+    <string name="title_category_settings">系统设置</string>
+    <string name="subtitle_category_settings">Scope: com.android.settings</string>
     <string name="title_category_camera">努比亚相机</string>
+    <string name="subtitle_category_camera">Scope: com.android.camera</string>
     <string name="title_category_face">人脸解锁</string>
+    <string name="subtitle_category_face">Scope: com.zte.faceverify</string>
     <string name="title_category_macro">键鼠映射与插件触发器</string>
-    <string name="subtitle_category_macro">作用域：KeyMapCenter、GamePluginTrigger 与 NubiaGameHelperModule</string>
+    <string name="subtitle_category_macro">Scope: cn.nubia.keymapcenter, com.zte.game.plugintrigger, cn.nubia.gamehelpmodule</string>
+    <string name="title_category_doubleapp">应用分身</string>
+    <string name="subtitle_category_doubleapp">Scope: com.zte.cn.doubleapp</string>
+    <string name="title_category_screenshot">截屏与录屏</string>
+    <string name="subtitle_category_screenshot">Scope: com.android.ztescreenshot</string>
+    <string name="title_category_colorfullight">RGB 氛围灯</string>
+    <string name="subtitle_category_colorfullight">Scope: cn.nubia.colorfullight</string>
+    <string name="title_categories_section">应用模块分类</string>
+    <string name="desc_dashboard_hint">点击下方应用分类进入对应功能页面</string>
+    <string name="desc_dashboard_summary">已启用 %1$d / %2$d 项功能 — 点击下方分类进行配置</string>
+    <string name="status_module_paused">模块总开关当前已关闭</string>
     <string name="title_features">功能</string>
     <string name="label_feature_nokill">防止自动清理</string>
     <string name="desc_feature_nokill">防止打开游戏时自动清理后台应用</string>
@@ -94,6 +114,34 @@
     <string name="desc_feature_camera_live_photo">解锁实况照片与自拍屏幕补光灯（支持自定义 RGB 颜色）</string>
     <string name="label_feature_face_brightness">人脸解锁最高亮度补光</string>
     <string name="desc_feature_face_brightness">人脸识别时强制最高屏幕亮度以加快暗光解锁</string>
+    <string name="label_feature_camera_thermal_limit">解除相机温控与低电量限制</string>
+    <string name="desc_feature_camera_thermal_limit">绕过高温禁用闪光灯/强制退出，并解除低电量 HDR 与录像限制</string>
+    <string name="label_feature_camera_pro_modes">解锁相机专业、街拍、RAW 与星空模式</string>
+    <string name="desc_feature_camera_pro_modes">解锁人文街拍、Z 系列水印、DNG/夜景/星空 RAW、AI 月亮、希区柯克、多摄同录、4K120/8K、快门静音与调试菜单</string>
+    <string name="label_feature_gamespace_extra">解锁竖屏肩键、高光回放与超频开关</string>
+    <string name="desc_feature_gamespace_extra">支持竖屏肩键、自动高光/死亡回放、资源预下载、超频界面、高触控采样率与自定义背景音乐</string>
+    <string name="label_feature_gameassist_extra">解锁更多游戏助手插件与主机模式</string>
+    <string name="desc_feature_gameassist_extra">解锁性能数据面板、主机监控/小窗、随机回录、游戏笔记、音频震感、旁路充电分离、液冷菜单与 AI 插件</string>
+    <string name="label_feature_settings_extra">解锁系统设置隐藏项（VoNR、刷新率与侧键）</string>
+    <string name="desc_feature_settings_extra">解锁 SystemUI 刷新率切换、分辨率切换、VoNR 与 5G 调试、更多红键动作、炫酷色彩模式及地区隐藏工具</string>
+    <string name="label_feature_keymap_extra">解锁本地键鼠映射与 64 按键上限</string>
+    <string name="desc_feature_keymap_extra">为全部应用开放键鼠映射、解锁本地键鼠、提升最大映射键位至 64 个并启用连点</string>
+    <string name="label_feature_face_extra">人脸暗光补光与隐藏屏下光环动画</string>
+    <string name="desc_feature_face_extra">强制开启暗光屏幕补光并隐藏屏下摄像头解锁光环动画</string>
+    <string name="label_feature_sys_game_hw">系统级 4D 震感、狩猎与肩键视野</string>
+    <string name="desc_feature_sys_game_hw">绕过 system_server 的 4D 震感、陀螺仪、画质锐化、狩猎模式、游戏变声与肩键移动视野白名单</string>
+    <string name="label_feature_sys_display_multitask">分屏 120Hz 与多窗口同时运行</string>
+    <string name="desc_feature_sys_display_multitask">分屏时保持 120Hz 高刷，并启用 Multi-Resume 让双应用同时运行不暂停</string>
+    <string name="label_feature_sys_disable_secure">解除 FLAG_SECURE（允许截屏录屏）</string>
+    <string name="desc_feature_sys_disable_secure">允许在受保护应用内截屏、长截屏与录屏（android + ZteScreenshot）</string>
+    <string name="label_feature_sys_misc_bypass">解除 ADB 安装限制与低电量弹窗</string>
+    <string name="desc_feature_sys_misc_bypass">绕过 ZTE 防刷机 ADB/侧载安装限制，并关闭系统低电量警告弹窗</string>
+    <string name="label_feature_doubleapp_unlock">解锁全应用分身与数量限制</string>
+    <string name="desc_feature_doubleapp_unlock">移除分身数量限制与黑名单，允许为所有已安装应用创建分身</string>
+    <string name="label_feature_screenshot_boost">60 FPS / 48 Mbps 录屏与超长截屏</string>
+    <string name="desc_feature_screenshot_boost">将自带录屏从 30 fps 提升至 60 fps 与 48 Mbps 码率，并大幅扩展长截屏滚动上限</string>
+    <string name="label_feature_colorfullight_unlock">解锁隐藏 RGB 灯效、亮度与夜间模式</string>
+    <string name="desc_feature_colorfullight_unlock">解锁全部灯效类型、亮度调节、夜间模式及机型隐藏灯效选项</string>
     <string name="msg_changes_instant">更改立即生效</string>
 
     <!-- Settings Items -->
@@ -117,9 +165,15 @@
     <string name="msg_update_check_failed">检查更新失败</string>
     <string name="title_update_available">发现新版本</string>
     <string name="msg_update_available">发现新版本 %2$s（当前版本：%1$s）。</string>
-    <string name="btn_update_download">下载 APK</string>
+    <string name="btn_update_download">立即更新</string>
     <string name="btn_update_release_page">发布页</string>
     <string name="btn_update_later">稍后</string>
+    <string name="title_downloading_update">正在下载更新</string>
+    <string name="msg_downloading_update">正在下载 Nubia Toolkit v%1$s...</string>
+    <string name="msg_installing_root">正在通过 Root 自动安装...</string>
+    <string name="msg_update_installed_root">已通过 Root 安装完成！正在重启应用...</string>
+    <string name="msg_update_download_failed">下载更新 APK 失败</string>
+    <string name="msg_update_install_failed">无法启动系统安装程序</string>
     <string name="label_version">版本</string>
     <string name="label_author">作者</string>
     <string name="author_name">KhanhNguyen9872</string>

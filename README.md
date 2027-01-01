@@ -20,23 +20,24 @@
 
 ## ✨ Key Features
 
+-   **📱 Multi-Page App Dashboard & In-App Auto-Updater**:
+    -   Clean category Dashboard showing real app icons, target scopes, and live enabled feature counters (`X/Y`) with dedicated per-app pages.
+    -   Built-in GitHub Release update checker (toggleable in Settings, ON by default) with in-app APK download progress, automatic **Root silent install** (`pm install -r`), or one-tap **PackageInstaller** fallback.
 -   **🎮 Game Helper (`cn.nubia.gameassist`)**:
-    -   **Prevent Automatic Cleaning (No Kill)**: Stops aggressive background app killing when launching games.
-    -   **Global Game Mode**: Forces all apps to be recognized as games.
-    -   **Hide Energy Cube Overlay**: Hides the launch overlay animation.
-    -   **Superior Pic Quality / Super Resolution** & **Diablo / Balance + Super Resolution** coexistence.
-    -   **Unlock Small Window**, **All GameAssist Plugins** (Hunting Mode, 4D Vibrate, AI Trigger, Range Line, Aim Helper, etc.), **Hidden Device Features** (Diablo plugin, Display Filter, Sound Probe, Custom Mode, Mipmap LOD, GPU Update UI), and **Custom Performance Mode UI Fix**.
+    -   No Kill, Global Game Mode, Hide Energy Cube, Superior Pic Quality / Super Resolution, Diablo/Balance + Super Resolution, Small Window, All Plugins, Hidden Device Features, Custom Performance Mode UI Fix, and Extra `ZteFeature` Plugins (Data Panel, Host Monitor/Freeform, Random Record, Audio Vibrate, Bypass Charge Separation, Liquid Cooling & AI).
 -   **🕹️ Game Space (`cn.nubia.gamelauncher`)**:
-    -   **Unlock Gyroscope Sensitivity** & **Shoulder Triggers** on all games (including configurable **1.0x–5.0x Gyro & Rapid Fire multipliers**).
-    -   **Unlock X-Gravity & Peripherals**, **Touch Partition AI / Sharpen Display / DTS:X Ultra**, **Watermark Length (up to 1000)**, **64 Custom Performance Profiles**, and **Auto-Backup & Restore** against Safe Mode wipes.
+    -   Gyroscope Sensitivity & Shoulder Trigger unlocks with configurable **1.0x–5.0x** Gyro & Rapid Fire multipliers, X-Gravity & Peripherals, Touch AI / Sharpen / DTS:X, Watermark Length, 64 Custom Profiles, Safe Mode Auto-Backup & Restore, Portrait Shoulder Triggers, Auto Highlight/Death Replay, Resource Pre-Download, Overclock UI & High Touch Rate.
 -   **⚙️ System Framework (`android`), SystemUI (`com.android.systemui`) & Settings (`com.android.settings`)**:
-    -   **Free Screen Fullscreen Stretch** & **Unlock Split-Screen for All Apps**.
-    -   **Volume Lock (Max or Mute)** for non-media streams (Ring, Notification, System, Alarm).
-    -   **Unlock 24 GB Extended RAM (ZRAM) Slider** in Android Settings (`1–24 GB`).
--   **📷 Camera (`com.android.camera`), Face Unlock (`com.zte.faceverify`) & KeyMap/PluginTrigger**:
-    -   **Camera 100x Zoom & 1920fps Slow-Motion** + **Live Photo & RGB Selfie Screen Flash**.
-    -   **Face Unlock Max Brightness** for faster low-light unlock.
-    -   **KeyMapCenter & PluginTrigger**: configurable **1.0x–5.0x Mouse Sensitivity**, unlimited macro steps (removes 2-action limit), Stopwatch & blacklist unlocks.
+    -   Free Screen Fullscreen Stretch, Split-Screen for All Apps, **120Hz Split-Screen & Multi-Resume**, **System-Level 4D Vibrate / Hunting / Trigger Vision**, **Disable `FLAG_SECURE`**, **Bypass ADB Anti-Brushing & Low-Battery Nags**, and **Volume Lock (Max/Mute)**.
+    -   **24 GB Extended RAM (ZRAM) Slider** (`1–24 GB`), SystemUI Hz Toggle, Resolution Changer, VoNR & 5G Debug, Side Key Extra Actions & Region Unmasks.
+-   **📷 Camera (`com.android.camera`) & Face Unlock (`com.zte.faceverify`)**:
+    -   100x Zoom, 1920fps Slow-Motion, Live Photo & RGB Selfie Flash, **Thermal & Low-Battery Bypass**, and **Pro/Street/RAW/Astro/AI Moon/Hitchcock/Multi-Record/4K120/8K/Shutter Mute/Debug** modes.
+    -   Face Unlock Max Brightness, Low-Light Screen Fill-Light & Hide Under-Display Camera Ring Animation.
+-   **⌨️ KeyMap/PluginTrigger, Dual Apps, Screenshot/Recorder & RGB Light**:
+    -   KeyMapCenter **1.0x–5.0x** Mouse Sensitivity, Unlimited Macro Steps, Local KeyMouse, 64 Key Slots & Continuous Click.
+    -   **Dual Apps (`com.zte.cn.doubleapp`)**: Clone any installed app with no count limit or blacklists.
+    -   **Screenshot & Recorder (`com.android.ztescreenshot`)**: Boost built-in screen recorder to **60 FPS / 48 Mbps** and expand scroll screenshot height.
+    -   **RGB Colorful Light (`cn.nubia.colorfullight`)**: Unlock hidden lighting types, brightness slider & night mode.
 
 ## 📱 Screenshots
 
@@ -63,7 +64,7 @@
 3.  **Activate**:
     -   Open **LSPosed Manager**.
     -   Enable **Nubia Toolkit** module.
-    -   Select the scopes for the features you want (`cn.nubia.gameassist`, `cn.nubia.gamelauncher`, `android`, `com.android.systemui`, `com.android.settings`, `com.android.camera`, `com.zte.faceverify`, `cn.nubia.keymapcenter`, `com.zte.game.plugintrigger`, `cn.nubia.gamehelpmodule`).
+    -   Select the scopes for the features you want (`cn.nubia.gameassist`, `cn.nubia.gamelauncher`, `android`, `com.android.systemui`, `com.android.settings`, `com.android.camera`, `com.zte.faceverify`, `cn.nubia.keymapcenter`, `com.zte.game.plugintrigger`, `cn.nubia.gamehelpmodule`, `com.zte.cn.doubleapp`, `com.android.ztescreenshot`, `cn.nubia.colorfullight`).
 4.  **Reboot**: Restart your device to apply hooks.
 
 ## 📖 Usage

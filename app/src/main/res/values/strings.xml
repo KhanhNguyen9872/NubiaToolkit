@@ -24,6 +24,12 @@
     <string name="status_error_macro_disabled">⚠️ KeyMapCenter / PluginTrigger is DISABLED</string>
     <string name="status_error_settings_missing">⚠️ Android Settings (com.android.settings) NOT Found</string>
     <string name="status_error_settings_disabled">⚠️ Android Settings is DISABLED</string>
+    <string name="status_error_doubleapp_missing">⚠️ Dual Apps (com.zte.cn.doubleapp) NOT Found</string>
+    <string name="status_error_doubleapp_disabled">⚠️ Dual Apps is DISABLED</string>
+    <string name="status_error_screenshot_missing">⚠️ ZTE Screenshot (com.android.ztescreenshot) NOT Found</string>
+    <string name="status_error_screenshot_disabled">⚠️ ZTE Screenshot is DISABLED</string>
+    <string name="status_error_colorfullight_missing">⚠️ RGB Light (cn.nubia.colorfullight) NOT Found</string>
+    <string name="status_error_colorfullight_disabled">⚠️ RGB Light is DISABLED</string>
     <string name="status_hint_enable">(Please enable it in Settings)</string>
     
     <!-- Feature: Global -->
@@ -32,15 +38,29 @@
     <!-- Feature: NoKill -->
     <!-- Feature Categories -->
     <string name="title_category_game_helper">GAME HELPER</string>
+    <string name="subtitle_category_game_helper">Scope: cn.nubia.gameassist</string>
     <string name="title_category_game_space">GAME SPACE</string>
+    <string name="subtitle_category_game_space">Scope: cn.nubia.gamelauncher</string>
     <string name="title_category_system">SYSTEM FRAMEWORK &amp; SYSTEM UI</string>
-    <string name="subtitle_category_system">Scopes: android &amp; com.android.systemui — Reboot after first enable. Also powers Gyro LcdTouchCtrl.</string>
-    <string name="title_category_settings">SETTINGS (com.android.settings)</string>
-    <string name="subtitle_category_settings">Scope: Settings (com.android.settings) — Force-stop Settings after toggling.</string>
+    <string name="subtitle_category_system">Scope: android, com.android.systemui</string>
+    <string name="title_category_settings">SETTINGS</string>
+    <string name="subtitle_category_settings">Scope: com.android.settings</string>
     <string name="title_category_camera">NUBIA CAMERA</string>
+    <string name="subtitle_category_camera">Scope: com.android.camera</string>
     <string name="title_category_face">FACE UNLOCK</string>
+    <string name="subtitle_category_face">Scope: com.zte.faceverify</string>
     <string name="title_category_macro">KEYMAP &amp; PLUGIN TRIGGER</string>
-    <string name="subtitle_category_macro">Scopes: KeyMapCenter, GamePluginTrigger &amp; NubiaGameHelperModule</string>
+    <string name="subtitle_category_macro">Scope: cn.nubia.keymapcenter, com.zte.game.plugintrigger, cn.nubia.gamehelpmodule</string>
+    <string name="title_category_doubleapp">DUAL APPS</string>
+    <string name="subtitle_category_doubleapp">Scope: com.zte.cn.doubleapp</string>
+    <string name="title_category_screenshot">SCREENSHOT &amp; RECORDER</string>
+    <string name="subtitle_category_screenshot">Scope: com.android.ztescreenshot</string>
+    <string name="title_category_colorfullight">RGB COLORFUL LIGHT</string>
+    <string name="subtitle_category_colorfullight">Scope: cn.nubia.colorfullight</string>
+    <string name="title_categories_section">APP MODULES</string>
+    <string name="desc_dashboard_hint">Tap an app category below to configure its hooks</string>
+    <string name="desc_dashboard_summary">%1$d / %2$d features enabled — tap any category below to configure</string>
+    <string name="status_module_paused">Module is currently turned OFF on the main screen</string>
     <string name="title_features">FEATURES</string>
     <string name="label_feature_nokill">Prevent Automatic Cleaning</string>
     <string name="desc_feature_nokill">Prevents automatic killing of background apps when opening games</string>
@@ -93,6 +113,34 @@
     <string name="desc_feature_camera_live_photo">Unlock Live Photo &amp; front screen flash with RGB color picker in Nubia Camera</string>
     <string name="label_feature_face_brightness">Face Unlock Max Brightness</string>
     <string name="desc_feature_face_brightness">Force maximum screen brightness during Face Unlock for faster low-light recognition</string>
+    <string name="label_feature_camera_thermal_limit">Bypass Camera Thermal &amp; Battery Limits</string>
+    <string name="desc_feature_camera_thermal_limit">Disable high-temperature flash/camera lockouts and low-battery HDR/recording blocks</string>
+    <string name="label_feature_camera_pro_modes">Unlock Camera Pro, Street, RAW &amp; Astro Modes</string>
+    <string name="desc_feature_camera_pro_modes">Unlock Street Mode, Z-series watermarks, DNG/Night/Astro RAW, AI Moon, Hitchcock, Multi-Record, 4K120/8K, Shutter Mute &amp; Debug</string>
+    <string name="label_feature_gamespace_extra">Unlock Portrait Triggers, Highlight &amp; Overclock UI</string>
+    <string name="desc_feature_gamespace_extra">Enable shoulder triggers in portrait mode, auto Highlight/Death Replay, Resource Pre-Download, Overclock UI, High Touch Rate &amp; Custom BGM</string>
+    <string name="label_feature_gameassist_extra">Unlock Extra GameAssist Plugins &amp; Host Mode</string>
+    <string name="desc_feature_gameassist_extra">Unlock Data Panel, Host Monitor/Freeform, Random Record, Game Note, Audio Vibrate, Bypass Charge Separation, Liquid Cooling &amp; AI plugins</string>
+    <string name="label_feature_settings_extra">Unlock Hidden Settings (VoNR, Hz Toggle &amp; Side Key)</string>
+    <string name="desc_feature_settings_extra">Unlock SystemUI refresh-rate switch, resolution menu, VoNR &amp; 5G debug, extra Side Key actions, KuSai color mode &amp; region-hidden tools</string>
+    <string name="label_feature_keymap_extra">Unlock Local KeyMouse &amp; 64 Key Slots</string>
+    <string name="desc_feature_keymap_extra">Allow Key/Mouse mapping on all apps, unlock Local KeyMouse, raise max mapped elements to 64 &amp; enable Continuous Click</string>
+    <string name="label_feature_face_extra">Face Fill-Light &amp; Hide UDC Ring Animation</string>
+    <string name="desc_feature_face_extra">Force screen fill-light support in dark rooms and hide the under-display camera ring animation</string>
+    <string name="label_feature_sys_game_hw">System-Level 4D Vibrate, Hunting &amp; Trigger Vision</string>
+    <string name="desc_feature_sys_game_hw">Bypass system_server whitelists for 4D Vibrate, Gyro, Sharpen, Hunting Mode, Game Voice &amp; Trigger Move-Vision</string>
+    <string name="label_feature_sys_display_multitask">120Hz Split-Screen &amp; Multi-Resume</string>
+    <string name="desc_feature_sys_display_multitask">Keep 120Hz refresh rate in Split-Screen and keep both apps running simultaneously without pausing</string>
+    <string name="label_feature_sys_disable_secure">Disable FLAG_SECURE (Screenshots &amp; Recording)</string>
+    <string name="desc_feature_sys_disable_secure">Allow screenshots, long capture &amp; screen recording in protected apps (android + ZteScreenshot)</string>
+    <string name="label_feature_sys_misc_bypass">Bypass ADB Anti-Brushing &amp; Low-Battery Nags</string>
+    <string name="desc_feature_sys_misc_bypass">Remove ZTE ADB/sideload installer restrictions and disable ZTE low-battery warning popups</string>
+    <string name="label_feature_doubleapp_unlock">Unlock Dual Apps for All Installed Apps</string>
+    <string name="desc_feature_doubleapp_unlock">Remove clone count limit and blacklists so any installed app can be cloned in Dual Apps</string>
+    <string name="label_feature_screenshot_boost">60 FPS / 48 Mbps Recorder &amp; Unlimited Scroll Capture</string>
+    <string name="desc_feature_screenshot_boost">Boost built-in screen recorder from 30 fps to 60 fps &amp; 48 Mbps, and expand max long-screenshot scroll height</string>
+    <string name="label_feature_colorfullight_unlock">Unlock Hidden RGB Lighting, Brightness &amp; Night Mode</string>
+    <string name="desc_feature_colorfullight_unlock">Enable all RGB lighting types, brightness slider, night mode &amp; hidden device lamp preferences</string>
     <string name="msg_changes_instant">Changes apply instantly</string>
 
     <!-- Settings Items -->
@@ -116,9 +164,15 @@
     <string name="msg_update_check_failed">Failed to check for updates</string>
     <string name="title_update_available">Update Available</string>
     <string name="msg_update_available">New version %2$s is available (current: %1$s).</string>
-    <string name="btn_update_download">Download APK</string>
+    <string name="btn_update_download">Update Now</string>
     <string name="btn_update_release_page">Release Page</string>
     <string name="btn_update_later">Later</string>
+    <string name="title_downloading_update">Downloading Update</string>
+    <string name="msg_downloading_update">Downloading Nubia Toolkit v%1$s...</string>
+    <string name="msg_installing_root">Installing automatically via Root...</string>
+    <string name="msg_update_installed_root">Update installed via Root! Relaunching...</string>
+    <string name="msg_update_download_failed">Failed to download update APK</string>
+    <string name="msg_update_install_failed">Failed to launch package installer</string>
     <string name="label_version">Version</string>
     <string name="label_author">Author</string>
     <string name="author_name">KhanhNguyen9872</string>

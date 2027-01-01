@@ -67,7 +67,21 @@ public class HookUtils {
             false, // [27] zram24gb
             1.0f,  // [28] gyroMultiplier
             2.0f,  // [29] rapidFireMultiplier
-            2.0f   // [30] mouseMultiplier
+            2.0f,  // [30] mouseMultiplier
+            false, // [31] cameraThermalLimit
+            false, // [32] cameraProModes
+            false, // [33] gameSpaceExtraUnlocks
+            false, // [34] gameAssistExtraFeatures
+            false, // [35] settingsExtraUnlocks
+            false, // [36] keyMapExtraUnlocks
+            false, // [37] faceExtra
+            false, // [38] sysGameHw
+            false, // [39] sysDisplayMultitask
+            false, // [40] sysDisableSecure
+            false, // [41] sysMiscBypass
+            false, // [42] doubleAppUnlock
+            false, // [43] screenshotRecorderBoost
+            false  // [44] colorfulLightUnlock
         };
     }
 
@@ -90,6 +104,9 @@ public class HookUtils {
                         if (cols > 28) out[28] = clampMult(cursor.getFloat(28), 1.0f);
                         if (cols > 29) out[29] = clampMult(cursor.getFloat(29), 2.0f);
                         if (cols > 30) out[30] = clampMult(cursor.getFloat(30), 2.0f);
+                        for (int i = 31; i <= 44 && i < cols; i++) {
+                            out[i] = cursor.getInt(i) == 1;
+                        }
                         return out;
                     }
                 } finally {
@@ -151,6 +168,20 @@ public class HookUtils {
             out[28] = clampMult(sXPrefs.getFloat("pref_gyro_multiplier", 1.0f), 1.0f);
             out[29] = clampMult(sXPrefs.getFloat("pref_rapid_fire_multiplier", 2.0f), 2.0f);
             out[30] = clampMult(sXPrefs.getFloat("pref_mouse_multiplier", 2.0f), 2.0f);
+            out[31] = sXPrefs.getBoolean("pref_camera_thermal_limit_enabled", false);
+            out[32] = sXPrefs.getBoolean("pref_camera_pro_modes_enabled", false);
+            out[33] = sXPrefs.getBoolean("pref_gamespace_extra_unlocks_enabled", false);
+            out[34] = sXPrefs.getBoolean("pref_gameassist_extra_features_enabled", false);
+            out[35] = sXPrefs.getBoolean("pref_settings_extra_unlocks_enabled", false);
+            out[36] = sXPrefs.getBoolean("pref_keymap_extra_unlocks_enabled", false);
+            out[37] = sXPrefs.getBoolean("pref_face_extra_enabled", false);
+            out[38] = sXPrefs.getBoolean("pref_sys_game_hw_enabled", false);
+            out[39] = sXPrefs.getBoolean("pref_sys_display_multitask_enabled", false);
+            out[40] = sXPrefs.getBoolean("pref_sys_disable_secure_enabled", false);
+            out[41] = sXPrefs.getBoolean("pref_sys_misc_bypass_enabled", false);
+            out[42] = sXPrefs.getBoolean("pref_doubleapp_unlock_enabled", false);
+            out[43] = sXPrefs.getBoolean("pref_screenshot_recorder_boost_enabled", false);
+            out[44] = sXPrefs.getBoolean("pref_colorfullight_unlock_enabled", false);
             return out;
         } catch (Throwable ignored) {
             return null;

@@ -11,5 +11,8 @@
         <item>cn.nubia.keymapcenter</item>
         <item>com.zte.game.plugintrigger</item>
         <item>cn.nubia.gamehelpmodule</item>
+        <item>com.zte.cn.doubleapp</item>
+        <item>com.android.ztescreenshot</item>
+        <item>cn.nubia.colorfullight</item>
     </string-array>
 </resources>

@@ -1,6 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <queries>
         <package android:name="cn.nubia.gameassist" />
@@ -12,6 +13,9 @@
         <package android:name="cn.nubia.keymapcenter" />
         <package android:name="com.zte.game.plugintrigger" />
         <package android:name="cn.nubia.gamehelpmodule" />
+        <package android:name="com.zte.cn.doubleapp" />
+        <package android:name="com.android.ztescreenshot" />
+        <package android:name="cn.nubia.colorfullight" />
     </queries>
 
     <application
@@ -43,6 +47,9 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".CategoryActivity"
+            android:theme="@style/AppTheme"/>
+
         <activity android:name=".SettingsActivity"
             android:label="@string/title_settings"
             android:theme="@style/AppTheme"/>
@@ -52,5 +59,11 @@
             android:authorities="com.khanhnguyen9872.nubiatoolkit.provider"
             android:exported="true"
             android:enabled="true"/>
+
+        <provider
+            android:name=".ApkFileProvider"
+            android:authorities="com.khanhnguyen9872.nubiatoolkit.apkprovider"
+            android:exported="false"
+            android:grantUriPermissions="true"/>
     </application>
 </manifest>

@@ -46,6 +46,20 @@ public class HookEntry implements IXposedHookLoadPackage {
         hooks.add(new GameSpaceAutoSyncHook());
         hooks.add(new VolumeLockHook());
         hooks.add(new ZramSliderHook());
+        hooks.add(new CameraThermalLimitHook());
+        hooks.add(new CameraProModesHook());
+        hooks.add(new GameSpaceExtraUnlocksHook());
+        hooks.add(new GameAssistExtraFeaturesHook());
+        hooks.add(new SettingsExtraUnlocksHook());
+        hooks.add(new KeyMapExtraUnlocksHook());
+        hooks.add(new FaceExtraHook());
+        hooks.add(new SystemGameHardwareHook());
+        hooks.add(new SystemDisplayMultitaskHook());
+        hooks.add(new SystemSecureFlagHook());
+        hooks.add(new SystemMiscBypassHook());
+        hooks.add(new DoubleAppUnlockHook());
+        hooks.add(new ScreenshotRecorderHook());
+        hooks.add(new ColorfulLightUnlockHook());
     }
     
     @Override
