@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    android:background="@drawable/bg_gaming_gradient">
 
-    android:background="@drawable/bg_gaming_gradient"
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
     android:padding="16dp">
 
     <!-- Header -->
@@ -219,14 +224,16 @@
             android:textColor="@color/colorTextSecondary"/>
     </LinearLayout>
 
-    <!-- Version -->
+    <!-- Auto Check Updates -->
     <LinearLayout
+        android:id="@+id/card_auto_update"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_gaming_card"
         android:padding="16dp"
         android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
 
         <ImageView
             android:layout_width="24dp"
@@ -235,13 +242,73 @@
             android:layout_marginEnd="16dp"
             android:tint="@color/colorTextPrimary"/>
 
-        <TextView
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@string/label_version"
-            android:textSize="16sp"
-            android:textColor="@color/colorTextPrimary"/>
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/text_auto_update_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_auto_update"
+                android:textSize="16sp"
+                android:textColor="@color/colorTextPrimary"/>
+            <TextView
+                android:id="@+id/text_auto_update_desc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/desc_auto_update"
+                android:textSize="12sp"
+                android:textColor="@color/colorTextSecondary"/>
+        </LinearLayout>
+
+        <Switch
+            android:id="@+id/switch_auto_update"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:thumb="@drawable/switch_gaming_thumb"
+            android:track="@drawable/switch_gaming_track"/>
+    </LinearLayout>
+
+    <!-- Version (Tap to Check for Updates) -->
+    <LinearLayout
+        android:id="@+id/card_version"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_gaming_card"
+        android:padding="16dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_info"
+            android:layout_marginEnd="16dp"
+            android:tint="@color/colorTextPrimary"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_version"
+                android:textSize="16sp"
+                android:textColor="@color/colorTextPrimary"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/desc_check_update_now"
+                android:textSize="12sp"
+                android:textColor="@color/colorTextSecondary"/>
+        </LinearLayout>
         
         <TextView
             android:id="@+id/text_version_value"
@@ -302,3 +369,4 @@
     </LinearLayout>
 
 </LinearLayout>
+</ScrollView>

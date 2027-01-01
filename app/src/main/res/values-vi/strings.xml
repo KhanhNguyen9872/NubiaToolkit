@@ -105,6 +105,17 @@
     <string name="desc_force_stop">Tự động dừng ứng dụng được chọn để áp dụng thay đổi</string>
     
     <string name="label_language">Ngôn ngữ</string>
+    <string name="label_auto_update">Tự động kiểm tra cập nhật</string>
+    <string name="desc_auto_update">Tự kiểm tra phiên bản mới trên GitHub khi mở app</string>
+    <string name="desc_check_update_now">Chạm để kiểm tra cập nhật ngay</string>
+    <string name="msg_checking_update">Đang kiểm tra cập nhật...</string>
+    <string name="msg_update_up_to_date">Bạn đang dùng phiên bản mới nhất</string>
+    <string name="msg_update_check_failed">Không thể kiểm tra cập nhật</string>
+    <string name="title_update_available">Có bản cập nhật mới</string>
+    <string name="msg_update_available">Đã có phiên bản %2$s (hiện tại: %1$s).</string>
+    <string name="btn_update_download">Tải APK</string>
+    <string name="btn_update_release_page">Trang Release</string>
+    <string name="btn_update_later">Để sau</string>
     <string name="label_version">Phiên bản</string>
     <string name="label_author">Tác giả</string>
     <string name="author_name">KhanhNguyen9872</string>

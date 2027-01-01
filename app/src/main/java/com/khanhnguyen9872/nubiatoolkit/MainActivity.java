@@ -480,6 +480,7 @@ public class MainActivity extends Activity {
         });
 
         checkStatus();
+        UpdateChecker.checkForUpdate(this, false);
     }
     
     @Override

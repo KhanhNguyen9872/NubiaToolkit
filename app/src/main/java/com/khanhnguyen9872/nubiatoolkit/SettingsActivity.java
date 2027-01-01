@@ -20,6 +20,7 @@ public class SettingsActivity extends Activity {
     private Switch switchToast;
     private Switch switchUseRoot;
     private Switch switchForceStop;
+    private Switch switchAutoUpdate;
     private TextView textUseRootDesc;
     private TextView textLanguage;
     private TextView textVersion;
@@ -40,6 +41,7 @@ public class SettingsActivity extends Activity {
         switchToast = findViewById(R.id.switch_show_toasts);
         switchUseRoot = findViewById(R.id.switch_use_root);
         switchForceStop = findViewById(R.id.switch_force_stop);
+        switchAutoUpdate = findViewById(R.id.switch_auto_update);
         textUseRootDesc = findViewById(R.id.text_use_root_desc);
         cardUseRoot = findViewById(R.id.card_use_root);
         textForceStopDesc = findViewById(R.id.text_force_stop_desc);
@@ -95,8 +97,19 @@ public class SettingsActivity extends Activity {
             fixPermissions();
         });
 
+        // Auto Check Update Toggle (Default ON)
+        boolean autoUpdate = prefs.getBoolean(UpdateChecker.KEY_AUTO_CHECK_UPDATE, true);
+        switchAutoUpdate.setChecked(autoUpdate);
+        switchAutoUpdate.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            prefs.edit().putBoolean(UpdateChecker.KEY_AUTO_CHECK_UPDATE, isChecked).apply();
+            fixPermissions();
+        });
+
         // Language Card Click
         findViewById(R.id.card_language).setOnClickListener(v -> showLanguageDialog());
+
+        // Version Card Click -> Manual Update Check
+        findViewById(R.id.card_version).setOnClickListener(v -> UpdateChecker.checkForUpdate(SettingsActivity.this, true));
         
         // Author Card Click
         findViewById(R.id.card_author).setOnClickListener(v -> {

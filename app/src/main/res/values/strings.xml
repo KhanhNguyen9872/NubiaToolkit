@@ -108,6 +108,17 @@
     <string name="desc_force_stop">Automatically stop applications to apply changes</string>
     
     <string name="label_language">Language</string>
+    <string name="label_auto_update">Auto Check for Updates</string>
+    <string name="desc_auto_update">Automatically check GitHub Releases on launch</string>
+    <string name="desc_check_update_now">Tap to check for updates</string>
+    <string name="msg_checking_update">Checking for updates...</string>
+    <string name="msg_update_up_to_date">You are on the latest version</string>
+    <string name="msg_update_check_failed">Failed to check for updates</string>
+    <string name="title_update_available">Update Available</string>
+    <string name="msg_update_available">New version %2$s is available (current: %1$s).</string>
+    <string name="btn_update_download">Download APK</string>
+    <string name="btn_update_release_page">Release Page</string>
+    <string name="btn_update_later">Later</string>
     <string name="label_version">Version</string>
     <string name="label_author">Author</string>
     <string name="author_name">KhanhNguyen9872</string>
