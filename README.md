@@ -82,6 +82,23 @@ This software is provided "as is", without warranty of any kind. Modifying syste
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
+## 🙏 Credits & Third-Party Licenses
+
+Several hook modules in Nubia Toolkit are derived from MIT-licensed open-source projects by **Clenix/Kahraman ([@KahramanEdit](https://github.com/KahramanEdit))** (`Copyright (c) 2026 Clenix/Kahraman`). Huge thanks for his reverse-engineering work for the RedMagic/Nubia community:
+
+- [VolumeLock](https://github.com/KahramanEdit/VolumeLock) — `VolumeLockHook`
+- [LivePhotoUnlock](https://github.com/KahramanEdit/LivePhotoUnlock) — `CameraLivePhotoHook`
+- [CameraZoomSlowmotionUnlock](https://github.com/KahramanEdit/CameraZoomSlowmotionUnlock) — `CameraZoomSlomoHook`
+- [DiabloSuperUnlock](https://github.com/KahramanEdit/DiabloSuperUnlock) — `DiabloSuperResHook`
+- [GameStretchUnlock](https://github.com/KahramanEdit/GameStretchUnlock) — `GameStretchHook`, `SplitScreenUnlockHook`
+- [GameSpace-Auto-Sync](https://github.com/KahramanEdit/GameSpace-Auto-Sync) — `GameSpaceAutoSyncHook`
+- [RedMagic-11-Pro-ZRAM-16GB-RamSlider](https://github.com/KahramanEdit/RedMagic-11-Pro-ZRAM-16GB-RamSlider) — `ZramSliderHook`
+- [RedMagic-FaceBrightness](https://github.com/KahramanEdit/RedMagic-FaceBrightness) — `FaceBrightnessHook`
+- [RedMagic-Trigger-Unlocker](https://github.com/KahramanEdit/RedMagic-Trigger-Unlocker) — `ShoulderTriggerHook`, `RapidFireHook`, `MacroMouseHook`, `GyroscopeSensitivityHook`
+- [RedMagic-GameSpace-CustomMode](https://github.com/KahramanEdit/RedMagic-GameSpace-CustomMode) — `GameSpaceLimitsHook`, `CustomModeFixHook`
+
+See [NOTICE](NOTICE) for full third-party MIT license notices and file mappings.
+
 ## ✍️ Author
 
 **Nguyễn Văn Khánh** (KhanhNguyen9872)
@@ -90,4 +107,4 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📄 License
 
-This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) and [NOTICE](NOTICE) files for details.

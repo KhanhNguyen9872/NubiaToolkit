@@ -1,0 +1,67 @@
+Nubia Toolkit
+Copyright (c) 2026 KhanhNguyen9872
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+================================================================================
+THIRD-PARTY ATTRIBUTIONS & MIT-LICENSED COMPONENTS
+================================================================================
+
+Portions of Nubia Toolkit include code, hook targets, and techniques derived
+from MIT-licensed open-source repositories by Clenix/Kahraman (@KahramanEdit):
+
+  https://github.com/KahramanEdit
+
+Derived File Mapping:
+- app/src/main/java/com/khanhnguyen9872/nubiatoolkit/hooks/VolumeLockHook.java
+    Derived from: https://github.com/KahramanEdit/VolumeLock (MIT)
+- app/src/main/java/com/khanhnguyen9872/nubiatoolkit/hooks/CameraLivePhotoHook.java
+    Derived from: https://github.com/KahramanEdit/LivePhotoUnlock (MIT)
+- app/src/main/java/com/khanhnguyen9872/nubiatoolkit/hooks/CameraZoomSlomoHook.java
+    Derived from: https://github.com/KahramanEdit/CameraZoomSlowmotionUnlock (MIT)
+- app/src/main/java/com/khanhnguyen9872/nubiatoolkit/hooks/DiabloSuperResHook.java
+    Derived from: https://github.com/KahramanEdit/DiabloSuperUnlock (MIT)
+- app/src/main/java/com/khanhnguyen9872/nubiatoolkit/hooks/GameStretchHook.java
+- app/src/main/java/com/khanhnguyen9872/nubiatoolkit/hooks/SplitScreenUnlockHook.java
+    Derived from: https://github.com/KahramanEdit/GameStretchUnlock (MIT)
+- app/src/main/java/com/khanhnguyen9872/nubiatoolkit/hooks/GameSpaceAutoSyncHook.java
+    Derived from: https://github.com/KahramanEdit/GameSpace-Auto-Sync (MIT)
+- app/src/main/java/com/khanhnguyen9872/nubiatoolkit/hooks/ZramSliderHook.java
+    Derived from: https://github.com/KahramanEdit/RedMagic-11-Pro-ZRAM-16GB-RamSlider (MIT)
+- app/src/main/java/com/khanhnguyen9872/nubiatoolkit/hooks/FaceBrightnessHook.java
+    Derived from: https://github.com/KahramanEdit/RedMagic-FaceBrightness (MIT)
+- app/src/main/java/com/khanhnguyen9872/nubiatoolkit/hooks/ShoulderTriggerHook.java
+- app/src/main/java/com/khanhnguyen9872/nubiatoolkit/hooks/RapidFireHook.java
+- app/src/main/java/com/khanhnguyen9872/nubiatoolkit/hooks/MacroMouseHook.java
+- app/src/main/java/com/khanhnguyen9872/nubiatoolkit/hooks/GyroscopeSensitivityHook.java
+    Derived from: https://github.com/KahramanEdit/RedMagic-Trigger-Unlocker (MIT)
+- app/src/main/java/com/khanhnguyen9872/nubiatoolkit/hooks/GameSpaceLimitsHook.java
+- app/src/main/java/com/khanhnguyen9872/nubiatoolkit/hooks/CustomModeFixHook.java
+    Derived from: https://github.com/KahramanEdit/RedMagic-GameSpace-CustomMode (MIT)
+
+The following MIT License applies to the original portions derived from the
+repositories listed above:
+
+--------------------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2026 Clenix/Kahraman
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--------------------------------------------------------------------------------
