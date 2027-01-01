@@ -20,18 +20,23 @@
 
 ## ✨ Key Features
 
--   **🔓 Super Resolution Unlock**:
-    -   Forces "Superior Pic Quality" to be enabled and visible.
-    -   Bypasses device model checks for premium features.
--   **💧 Watermark Limit Removal**:
-    -   Type longer custom text in your Camera watermark (bypasses character limit).
--   **🚀 Optimization Tweaks**:
-    -   **No Kill Logic**: Prevent aggressive background app killing (configurable).
-    -   **Global Game Mode**: Enable game optimizations for any app.
-    -   **Hide Energy Cube**: Clean up your UI.
--   **🎮 Game Space Enhancements**:
-    -   Hooks into Game Space/Assist for extended functionality.
-    -   Widget customizations (Fan, FPS, Health).
+-   **🎮 Game Helper (`cn.nubia.gameassist`)**:
+    -   **Prevent Automatic Cleaning (No Kill)**: Stops aggressive background app killing when launching games.
+    -   **Global Game Mode**: Forces all apps to be recognized as games.
+    -   **Hide Energy Cube Overlay**: Hides the launch overlay animation.
+    -   **Superior Pic Quality / Super Resolution** & **Diablo / Balance + Super Resolution** coexistence.
+    -   **Unlock Small Window**, **All GameAssist Plugins** (Hunting Mode, 4D Vibrate, AI Trigger, Range Line, Aim Helper, etc.), **Hidden Device Features** (Diablo plugin, Display Filter, Sound Probe, Custom Mode, Mipmap LOD, GPU Update UI), and **Custom Performance Mode UI Fix**.
+-   **🕹️ Game Space (`cn.nubia.gamelauncher`)**:
+    -   **Unlock Gyroscope Sensitivity** & **Shoulder Triggers** on all games (including configurable **1.0x–5.0x Gyro & Rapid Fire multipliers**).
+    -   **Unlock X-Gravity & Peripherals**, **Touch Partition AI / Sharpen Display / DTS:X Ultra**, **Watermark Length (up to 1000)**, **64 Custom Performance Profiles**, and **Auto-Backup & Restore** against Safe Mode wipes.
+-   **⚙️ System Framework (`android`), SystemUI (`com.android.systemui`) & Settings (`com.android.settings`)**:
+    -   **Free Screen Fullscreen Stretch** & **Unlock Split-Screen for All Apps**.
+    -   **Volume Lock (Max or Mute)** for non-media streams (Ring, Notification, System, Alarm).
+    -   **Unlock 24 GB Extended RAM (ZRAM) Slider** in Android Settings (`1–24 GB`).
+-   **📷 Camera (`com.android.camera`), Face Unlock (`com.zte.faceverify`) & KeyMap/PluginTrigger**:
+    -   **Camera 100x Zoom & 1920fps Slow-Motion** + **Live Photo & RGB Selfie Screen Flash**.
+    -   **Face Unlock Max Brightness** for faster low-light unlock.
+    -   **KeyMapCenter & PluginTrigger**: configurable **1.0x–5.0x Mouse Sensitivity**, unlimited macro steps (removes 2-action limit), Stopwatch & blacklist unlocks.
 
 ## 📱 Screenshots
 
@@ -58,7 +63,7 @@
 3.  **Activate**:
     -   Open **LSPosed Manager**.
     -   Enable **Nubia Toolkit** module.
-    -   Ensure the scope includes **System Framework**, **Game Space**, and **Game Assist**.
+    -   Select the scopes for the features you want (`cn.nubia.gameassist`, `cn.nubia.gamelauncher`, `android`, `com.android.systemui`, `com.android.settings`, `com.android.camera`, `com.zte.faceverify`, `cn.nubia.keymapcenter`, `com.zte.game.plugintrigger`, `cn.nubia.gamehelpmodule`).
 4.  **Reboot**: Restart your device to apply hooks.
 
 ## 📖 Usage

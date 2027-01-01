@@ -17,6 +17,14 @@
     <string name="status_error_pkg_disabled">⚠️ GameAssist 已禁用</string>
     <string name="status_error_space_pkg_missing">⚠️ 未找到 GameSpace</string>
     <string name="status_error_space_pkg_disabled">⚠️ GameSpace 已禁用</string>
+    <string name="status_error_camera_missing">⚠️ 未找到努比亚相机 (com.android.camera)</string>
+    <string name="status_error_camera_disabled">⚠️ 努比亚相机已禁用</string>
+    <string name="status_error_face_missing">⚠️ 未找到人脸解锁 (com.zte.faceverify)</string>
+    <string name="status_error_face_disabled">⚠️ 人脸解锁已禁用</string>
+    <string name="status_error_macro_missing">⚠️ 未找到 KeyMapCenter / PluginTrigger</string>
+    <string name="status_error_macro_disabled">⚠️ KeyMapCenter / PluginTrigger 已禁用</string>
+    <string name="status_error_settings_missing">⚠️ 未找到系统设置 (com.android.settings)</string>
+    <string name="status_error_settings_disabled">⚠️ 系统设置已禁用</string>
     <string name="status_hint_enable">(请在设置中启用)</string>
     
     <!-- Feature: Global -->
@@ -26,6 +34,14 @@
     <!-- Feature Categories -->
     <string name="title_category_game_helper">游戏助手</string>
     <string name="title_category_game_space">游戏空间</string>
+    <string name="title_category_system">系统框架与 SystemUI</string>
+    <string name="subtitle_category_system">作用域：android 与 com.android.systemui — 首次启用需重启，同时支持陀螺仪 LcdTouchCtrl。</string>
+    <string name="title_category_settings">系统设置 (com.android.settings)</string>
+    <string name="subtitle_category_settings">作用域：设置 (com.android.settings) — 切换后请强制停止设置应用。</string>
+    <string name="title_category_camera">努比亚相机</string>
+    <string name="title_category_face">人脸解锁</string>
+    <string name="title_category_macro">键鼠映射与插件触发器</string>
+    <string name="subtitle_category_macro">作用域：KeyMapCenter、GamePluginTrigger 与 NubiaGameHelperModule</string>
     <string name="title_features">功能</string>
     <string name="label_feature_nokill">防止自动清理</string>
     <string name="desc_feature_nokill">防止打开游戏时自动清理后台应用</string>
@@ -37,6 +53,47 @@
     <string name="desc_feature_watermark_length">解锁自定义水印长度限制（最多 1000 字符）</string>
     <string name="label_feature_small_window">解锁小窗</string>
     <string name="desc_feature_small_window">允许将所有应用程序打开为小窗口</string>
+    <string name="label_feature_gyro_sensitivity">解锁陀螺仪灵敏度</string>
+    <string name="desc_feature_gyro_sensitivity">绕过白名单限制，为所有游戏启用陀螺仪灵敏度调节</string>
+    <string name="label_feature_shoulder_trigger">解锁完整肩键功能</string>
+    <string name="desc_feature_shoulder_trigger">解除游戏肩键禁用、隐藏模式限制及连招黑名单</string>
+    <string name="label_feature_all_plugins">解锁全部游戏助手插件</string>
+    <string name="desc_feature_all_plugins">绕过狩猎模式、4D震感、AI触发器、辅助线、准星助手等全部白/黑名单</string>
+    <string name="label_feature_diablo_super_res">破坏神/均衡模式 + 超清画质共存</string>
+    <string name="desc_feature_diablo_super_res">允许在破坏神、均衡及节能模式下同时开启超清画质/插帧</string>
+    <string name="label_feature_device_features">解锁隐藏设备特性</string>
+    <string name="desc_feature_device_features">启用破坏神插件、显示滤镜、听声辨位、自定义模式、Mipmap LOD 与 GPU 驱动更新界面</string>
+    <string name="label_feature_play_mode_unlock">解锁 X引力平台与外设</string>
+    <string name="desc_feature_play_mode_unlock">解除键鼠、手柄与投屏黑名单（三角洲行动、我的世界等）</string>
+    <string name="label_feature_touch_display_audio">解锁触控AI、画质锐化与 DTS:X</string>
+    <string name="desc_feature_touch_display_audio">绕过分区触控 AI、精准操控、画质锐化及 DTS:X Ultra 游戏白名单</string>
+    <string name="label_feature_rapid_fire_2x">肩键连点倍率调节</string>
+    <string name="desc_feature_rapid_fire_2x">按自定义倍率提升肩键连点（Rapid Fire）触发频率（1.0x–5.0x）</string>
+    <string name="label_gyro_multiplier">陀螺仪倍率：</string>
+    <string name="label_rapid_fire_multiplier">连点倍率：</string>
+    <string name="label_mouse_multiplier">鼠标倍率：</string>
+    <string name="label_feature_custom_mode_fix">修复自定义性能模式界面</string>
+    <string name="desc_feature_custom_mode_fix">修复游戏空间 TextViewZTE 崩溃并自动对齐游戏助手横屏四模式按钮边距</string>
+    <string name="label_feature_gamespace_autosync">游戏空间列表自动备份与恢复</string>
+    <string name="desc_feature_gamespace_autosync">自动备份已添加的游戏列表，安全模式清空列表后自动恢复</string>
+    <string name="label_feature_volume_lock">非媒体音量锁定（最大或静音）</string>
+    <string name="desc_feature_volume_lock">将铃声、通知、系统与闹钟音量锁定为最大或静音（不影响媒体音量；需 android + SystemUI 作用域）</string>
+    <string name="label_feature_zram_24gb">解锁 24 GB 内存扩展 (ZRAM) 滑块</string>
+    <string name="desc_feature_zram_24gb">将系统设置中的内存扩展滑块及 persist.zte.mindsync.zram.wb_size 上限扩展至 24 GB (1–24 GB)</string>
+    <string name="label_feature_gamespace_limits">解除游戏空间杂项限制</string>
+    <string name="desc_feature_gamespace_limits">扩展自定义性能配置至 64 组，关闭防沉迷时间锁及状态栏/导航栏禁用</string>
+    <string name="label_feature_macro_mouse_unlock">解锁宏与鼠标灵敏度上限</string>
+    <string name="desc_feature_macro_mouse_unlock">支持自定义键鼠灵敏度倍率（1.0x–5.0x），解除 2 步宏数量限制、秒表与触发器黑名单</string>
+    <string name="label_feature_game_stretch">自由屏幕全屏拉伸</string>
+    <string name="desc_feature_game_stretch">去除自由屏幕黑边强制全屏拉伸并隐藏指示箭头（需勾选系统框架作用域）</string>
+    <string name="label_feature_split_screen_unlock">解除全局分屏黑名单</string>
+    <string name="desc_feature_split_screen_unlock">移除游戏与应用分屏限制（需勾选系统框架作用域并重启）</string>
+    <string name="label_feature_camera_zoom_slomo">相机 100 倍变焦与 1920fps 慢动作</string>
+    <string name="desc_feature_camera_zoom_slomo">在努比亚相机中解锁 20x/50x/100x 数码变焦与 1920fps 慢动作插帧</string>
+    <string name="label_feature_camera_live_photo">相机实况照片与前置补光</string>
+    <string name="desc_feature_camera_live_photo">解锁实况照片与自拍屏幕补光灯（支持自定义 RGB 颜色）</string>
+    <string name="label_feature_face_brightness">人脸解锁最高亮度补光</string>
+    <string name="desc_feature_face_brightness">人脸识别时强制最高屏幕亮度以加快暗光解锁</string>
     <string name="msg_changes_instant">更改立即生效</string>
 
     <!-- Settings Items -->
@@ -67,4 +124,11 @@
     <string name="msg_reminder_force_stop_helper">请强制停止游戏助手以应用更改</string>
     <string name="msg_reminder_force_stop_space">请强制停止游戏空间以应用更改</string>
     <string name="msg_reminder_force_stop_both">请强制停止应用程序以应用更改</string>
+    <string name="msg_force_stop_camera">已停止相机以应用更改</string>
+    <string name="msg_reminder_force_stop_camera">请强制停止相机以应用更改</string>
+    <string name="msg_force_stop_face">已停止人脸解锁以应用更改</string>
+    <string name="msg_reminder_force_stop_face">请强制停止人脸解锁以应用更改</string>
+    <string name="msg_force_stop_settings">已停止系统设置以应用更改</string>
+    <string name="msg_reminder_force_stop_settings">请强制停止系统设置以应用更改</string>
+    <string name="msg_system_scope_hint">首次使用请在 LSPosed 中勾选「系统框架」与「SystemUI」并重启设备</string>
 </resources>

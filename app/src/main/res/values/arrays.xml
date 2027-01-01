@@ -3,5 +3,13 @@
     <string-array name="xposed_scope">
         <item>cn.nubia.gameassist</item>
         <item>cn.nubia.gamelauncher</item>
+        <item>android</item>
+        <item>com.android.systemui</item>
+        <item>com.android.settings</item>
+        <item>com.android.camera</item>
+        <item>com.zte.faceverify</item>
+        <item>cn.nubia.keymapcenter</item>
+        <item>com.zte.game.plugintrigger</item>
+        <item>cn.nubia.gamehelpmodule</item>
     </string-array>
 </resources>

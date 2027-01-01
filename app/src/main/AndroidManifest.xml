@@ -3,6 +3,13 @@
     <queries>
         <package android:name="cn.nubia.gameassist" />
         <package android:name="cn.nubia.gamelauncher" />
+        <package android:name="com.android.settings" />
+        <package android:name="com.android.systemui" />
+        <package android:name="com.android.camera" />
+        <package android:name="com.zte.faceverify" />
+        <package android:name="cn.nubia.keymapcenter" />
+        <package android:name="com.zte.game.plugintrigger" />
+        <package android:name="cn.nubia.gamehelpmodule" />
     </queries>
 
     <application
@@ -16,7 +23,7 @@
             android:value="true"/>
         <meta-data
             android:name="xposeddescription"
-            android:value="Advanced toolkit for Nubia Game Assistant. Features: No Kill, Global Game Mode, Hide Energy Cube, Super Resolution, and Watermark Length unlock."/>
+            android:value="All-in-one LSPosed toolkit for Nubia / RedMagic (OS 10 &amp; OS 11): GameAssist, GameSpace, 24GB ZRAM Slider, Volume Lock, Custom Multipliers (Gyro/RapidFire/Mouse), Camera 100x/1920fps/LivePhoto, Face Unlock Brightness, Free Screen Stretch, Split-Screen &amp; KeyMapCenter/PluginTrigger unlocks."/>
         <meta-data
             android:name="xposedminversion"
             android:value="82"/>

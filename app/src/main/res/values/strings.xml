@@ -16,6 +16,14 @@
     <string name="status_error_pkg_disabled">⚠️ GameAssist App is DISABLED</string>
     <string name="status_error_space_pkg_missing">⚠️ GameSpace App NOT Found</string>
     <string name="status_error_space_pkg_disabled">⚠️ GameSpace App is DISABLED</string>
+    <string name="status_error_camera_missing">⚠️ Nubia Camera (com.android.camera) NOT Found</string>
+    <string name="status_error_camera_disabled">⚠️ Nubia Camera is DISABLED</string>
+    <string name="status_error_face_missing">⚠️ Face Unlock (com.zte.faceverify) NOT Found</string>
+    <string name="status_error_face_disabled">⚠️ Face Unlock is DISABLED</string>
+    <string name="status_error_macro_missing">⚠️ KeyMapCenter / PluginTrigger NOT Found</string>
+    <string name="status_error_macro_disabled">⚠️ KeyMapCenter / PluginTrigger is DISABLED</string>
+    <string name="status_error_settings_missing">⚠️ Android Settings (com.android.settings) NOT Found</string>
+    <string name="status_error_settings_disabled">⚠️ Android Settings is DISABLED</string>
     <string name="status_hint_enable">(Please enable it in Settings)</string>
     
     <!-- Feature: Global -->
@@ -25,6 +33,14 @@
     <!-- Feature Categories -->
     <string name="title_category_game_helper">GAME HELPER</string>
     <string name="title_category_game_space">GAME SPACE</string>
+    <string name="title_category_system">SYSTEM FRAMEWORK &amp; SYSTEM UI</string>
+    <string name="subtitle_category_system">Scopes: android &amp; com.android.systemui — Reboot after first enable. Also powers Gyro LcdTouchCtrl.</string>
+    <string name="title_category_settings">SETTINGS (com.android.settings)</string>
+    <string name="subtitle_category_settings">Scope: Settings (com.android.settings) — Force-stop Settings after toggling.</string>
+    <string name="title_category_camera">NUBIA CAMERA</string>
+    <string name="title_category_face">FACE UNLOCK</string>
+    <string name="title_category_macro">KEYMAP &amp; PLUGIN TRIGGER</string>
+    <string name="subtitle_category_macro">Scopes: KeyMapCenter, GamePluginTrigger &amp; NubiaGameHelperModule</string>
     <string name="title_features">FEATURES</string>
     <string name="label_feature_nokill">Prevent Automatic Cleaning</string>
     <string name="desc_feature_nokill">Prevents automatic killing of background apps when opening games</string>
@@ -36,6 +52,47 @@
     <string name="desc_feature_watermark_length">Unlock custom watermark length limit (Up to 1000)</string>
     <string name="label_feature_small_window">Unlock Small Window</string>
     <string name="desc_feature_small_window">Allows opening all applications in a small window</string>
+    <string name="label_feature_gyro_sensitivity">Unlock Gyroscope Sensitivity</string>
+    <string name="desc_feature_gyro_sensitivity">Bypass whitelist to enable Gyroscope Sensitivity for all games</string>
+    <string name="label_feature_shoulder_trigger">Unlock Shoulder Triggers</string>
+    <string name="desc_feature_shoulder_trigger">Remove per-game trigger restrictions, disabled modes, and keylink blacklists</string>
+    <string name="label_feature_all_plugins">Unlock All GameAssist Plugins</string>
+    <string name="desc_feature_all_plugins">Bypass whitelists &amp; blacklists for Hunting Mode, 4D Vibrate, AI Trigger, Range Line, Aim Helper &amp; more</string>
+    <string name="label_feature_diablo_super_res">Diablo / Balance + Super Resolution</string>
+    <string name="desc_feature_diablo_super_res">Allow Superior Pic Quality to run simultaneously with Diablo, Balance &amp; Eco modes</string>
+    <string name="label_feature_device_features">Unlock Hidden Device Features</string>
+    <string name="desc_feature_device_features">Enable Diablo plugin, Display Filter, Sound Probe, Custom Mode, Mipmap LOD &amp; GPU Update UI</string>
+    <string name="label_feature_play_mode_unlock">Unlock X-Gravity &amp; Peripherals</string>
+    <string name="desc_feature_play_mode_unlock">Remove keyboard/mouse, controller &amp; mirror blacklists (Delta Force, Minecraft, etc.)</string>
+    <string name="label_feature_touch_display_audio">Unlock Touch AI, Sharpen &amp; DTS:X</string>
+    <string name="desc_feature_touch_display_audio">Bypass game whitelists for Touch Partition AI, Precision Control, Sharpen Display &amp; DTS:X Ultra</string>
+    <string name="label_feature_rapid_fire_2x">Shoulder Trigger Rapid Fire Multiplier</string>
+    <string name="desc_feature_rapid_fire_2x">Multiplies shoulder trigger rapid-fire multi-click tap speed (configurable 1.0x–5.0x)</string>
+    <string name="label_gyro_multiplier">Gyro Multiplier:</string>
+    <string name="label_rapid_fire_multiplier">Rapid Fire Speed:</string>
+    <string name="label_mouse_multiplier">Mouse Range:</string>
+    <string name="label_feature_custom_mode_fix">Fix Custom Performance Mode UI</string>
+    <string name="desc_feature_custom_mode_fix">Fixes TextViewZTE crash in GameSpace and aligns landscape mode button margins in GameAssist</string>
+    <string name="label_feature_gamespace_autosync">Game Space Auto-Backup &amp; Restore</string>
+    <string name="desc_feature_gamespace_autosync">Automatically backs up added Game Space games and restores them if Safe Mode wipes the list</string>
+    <string name="label_feature_volume_lock">Volume Lock (Max or Mute)</string>
+    <string name="desc_feature_volume_lock">Snaps Ring, Notification, System &amp; Alarm streams to MAX or MUTE (leaves Media untouched; needs android + SystemUI scopes)</string>
+    <string name="label_feature_zram_24gb">Unlock 24 GB Extended RAM (ZRAM) Slider</string>
+    <string name="desc_feature_zram_24gb">Expands Settings Extended RAM slider &amp; persist.zte.mindsync.zram.wb_size up to 24 GB (1–24 GB)</string>
+    <string name="label_feature_gamespace_limits">Remove Game Space Restrictions</string>
+    <string name="desc_feature_gamespace_limits">Expand custom performance profiles to 64 slots, disable time locks &amp; statusbar/nav bans</string>
+    <string name="label_feature_macro_mouse_unlock">Unlock Macro &amp; Mouse Range</string>
+    <string name="desc_feature_macro_mouse_unlock">Scale KeyMapCenter mouse sensitivity (1.0x–5.0x), remove 2-action macro limit, unlock Stopwatch &amp; PluginTrigger</string>
+    <string name="label_feature_game_stretch">Free Screen Fullscreen Stretch</string>
+    <string name="desc_feature_game_stretch">Stretch letterboxed Free Screen games to fullscreen &amp; hide arrows (requires System Framework scope)</string>
+    <string name="label_feature_split_screen_unlock">Unlock Split-Screen for All Apps</string>
+    <string name="desc_feature_split_screen_unlock">Remove split_screen_black_list for games &amp; system apps (requires System Framework scope &amp; reboot)</string>
+    <string name="label_feature_camera_zoom_slomo">Camera 100x Zoom &amp; 1920fps Slomo</string>
+    <string name="desc_feature_camera_zoom_slomo">Unlock 20x/50x/100x digital zoom &amp; 1920fps slow-motion in Nubia Camera</string>
+    <string name="label_feature_camera_live_photo">Camera Live Photo &amp; Selfie Flash</string>
+    <string name="desc_feature_camera_live_photo">Unlock Live Photo &amp; front screen flash with RGB color picker in Nubia Camera</string>
+    <string name="label_feature_face_brightness">Face Unlock Max Brightness</string>
+    <string name="desc_feature_face_brightness">Force maximum screen brightness during Face Unlock for faster low-light recognition</string>
     <string name="msg_changes_instant">Changes apply instantly</string>
 
     <!-- Settings Items -->
@@ -66,4 +123,11 @@
     <string name="msg_reminder_force_stop_helper">Please force stop Game Helper to apply changes</string>
     <string name="msg_reminder_force_stop_space">Please force stop Game Space to apply changes</string>
     <string name="msg_reminder_force_stop_both">Please force stop the applications to apply changes</string>
+    <string name="msg_force_stop_camera">Camera stopped to apply changes</string>
+    <string name="msg_reminder_force_stop_camera">Please force stop Camera to apply changes</string>
+    <string name="msg_force_stop_face">Face Unlock stopped to apply changes</string>
+    <string name="msg_reminder_force_stop_face">Please force stop Face Unlock to apply changes</string>
+    <string name="msg_force_stop_settings">Settings stopped to apply changes</string>
+    <string name="msg_reminder_force_stop_settings">Please force stop Settings to apply changes</string>
+    <string name="msg_system_scope_hint">Enable System Framework &amp; SystemUI in LSPosed scope &amp; reboot if first time</string>
 </resources>

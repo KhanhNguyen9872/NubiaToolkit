@@ -5,7 +5,9 @@ import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Handler;
+import android.os.HandlerThread;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.widget.Toast;
 
 import java.lang.reflect.Field;
@@ -13,6 +15,7 @@ import java.lang.reflect.Method;
 import java.util.Arrays;
 
 import de.robv.android.xposed.XC_MethodHook;
+import de.robv.android.xposed.XSharedPreferences;
 import de.robv.android.xposed.XposedBridge;
 import de.robv.android.xposed.XposedHelpers;
 
@@ -21,60 +24,224 @@ import de.robv.android.xposed.XposedHelpers;
  */
 public class HookUtils {
 
-    /**
-     * Get settings from the provider.
-     * @return Object array: [global(bool), nokill(bool), showToast(bool), langCode(String),
-     *                        globalMode(bool), hideEnergyCube(bool), superResolution(bool), watermarkLength(bool), smallWindow(bool)]
-     */
-    public static Object[] getSettings() {
-        boolean global = true;
-        boolean nokill = true;
-        boolean showToast = true;
-        boolean globalMode = false;
-        boolean hideEnergyCube = false;
-        boolean superResolution = false;
-        boolean watermarkLength = false;
-        boolean smallWindow = false;
-        String langCode = "en";
+    private static final String MODULE_PKG = "com.khanhnguyen9872.nubiatoolkit";
+    private static final String PREF_NAME = "com.khanhnguyen9872.nubiatoolkit_preferences";
+    private static final Uri SETTINGS_URI = Uri.parse("content://com.khanhnguyen9872.nubiatoolkit.provider/settings");
 
+    private static final long SYSTEM_CACHE_TTL_MS = 2500L;
+    private static volatile Object[] sSystemCachedSettings = null;
+    private static volatile long sSystemCacheTimeMs = 0L;
+    private static volatile boolean sSystemRefreshScheduled = false;
+    private static volatile Handler sSystemBgHandler = null;
+    private static volatile XSharedPreferences sXPrefs = null;
+
+    private static Object[] defaultSettings() {
+        return new Object[]{
+            true,  // [0] global
+            true,  // [1] nokill
+            true,  // [2] showToast
+            "en",  // [3] langCode
+            false, // [4] globalMode
+            false, // [5] hideEnergyCube
+            false, // [6] superResolution
+            false, // [7] watermarkLength
+            false, // [8] smallWindow
+            false, // [9] gyroSensitivity
+            false, // [10] shoulderTrigger
+            false, // [11] allPlugins
+            false, // [12] diabloSuperRes
+            false, // [13] deviceFeatures
+            false, // [14] playModeUnlock
+            false, // [15] touchDisplayAudio
+            false, // [16] rapidFire2x
+            false, // [17] gamespaceLimits
+            false, // [18] macroMouseUnlock
+            false, // [19] gameStretch
+            false, // [20] splitScreenUnlock
+            false, // [21] cameraZoomSlomo
+            false, // [22] cameraLivePhoto
+            false, // [23] faceBrightness
+            false, // [24] customModeFix
+            false, // [25] gameSpaceAutoSync
+            false, // [26] volumeLock
+            false, // [27] zram24gb
+            1.0f,  // [28] gyroMultiplier
+            2.0f,  // [29] rapidFireMultiplier
+            2.0f   // [30] mouseMultiplier
+        };
+    }
+
+    private static Object[] querySettingsFromContext(Context context) {
+        Object[] out = defaultSettings();
+        if (context == null) return null;
         try {
-            Context context = AndroidAppHelper.currentApplication();
-            if (context != null) {
-                Cursor cursor = context.getContentResolver().query(
-                    Uri.parse("content://com.khanhnguyen9872.nubiatoolkit.provider/settings"),
-                    null, null, null, null);
-
-                if (cursor != null) {
-                    try {
-                        if (cursor.moveToFirst()) {
-                            global = cursor.getInt(0) == 1;
-                            nokill = cursor.getInt(1) == 1;
-                            if (cursor.getColumnCount() > 2) showToast = cursor.getInt(2) == 1;
-                            if (cursor.getColumnCount() > 3) langCode = cursor.getString(3);
-                            if (cursor.getColumnCount() > 4) globalMode = cursor.getInt(4) == 1;
-                            if (cursor.getColumnCount() > 5) hideEnergyCube = cursor.getInt(5) == 1;
-                            if (cursor.getColumnCount() > 6) superResolution = cursor.getInt(6) == 1;
-                            if (cursor.getColumnCount() > 7) watermarkLength = cursor.getInt(7) == 1;
-                            if (cursor.getColumnCount() > 8) smallWindow = cursor.getInt(8) == 1;
+            Cursor cursor = context.getContentResolver().query(SETTINGS_URI, null, null, null, null);
+            if (cursor != null) {
+                try {
+                    if (cursor.moveToFirst()) {
+                        int cols = cursor.getColumnCount();
+                        out[0] = cursor.getInt(0) == 1;
+                        out[1] = cursor.getInt(1) == 1;
+                        if (cols > 2) out[2] = cursor.getInt(2) == 1;
+                        if (cols > 3) out[3] = cursor.getString(3);
+                        for (int i = 4; i <= 27 && i < cols; i++) {
+                            out[i] = cursor.getInt(i) == 1;
                         }
-                    } finally {
-                        cursor.close();
+                        if (cols > 28) out[28] = clampMult(cursor.getFloat(28), 1.0f);
+                        if (cols > 29) out[29] = clampMult(cursor.getFloat(29), 2.0f);
+                        if (cols > 30) out[30] = clampMult(cursor.getFloat(30), 2.0f);
+                        return out;
                     }
+                } finally {
+                    cursor.close();
                 }
             }
         } catch (Throwable t) {
             XposedBridge.log("NubiaToolkit: Failed to query provider: " + t.getMessage());
         }
-        return new Object[]{global, nokill, showToast, langCode, globalMode, hideEnergyCube, superResolution, watermarkLength, smallWindow};
+        return null;
     }
 
-    /**
-     * Hook the first matching method by candidate names (e.g. OS 10 unobfuscated name, then OS 11 R8 name).
-     * If none of the candidate names match and allowUniqueSignatureFallback is true, resolves the unique
-     * declared method matching exact (returnType, paramTypes).
-     *
-     * @return true if a method was found and hooked
-     */
+    private static float clampMult(float v, float fallback) {
+        if (Float.isNaN(v) || Float.isInfinite(v) || v < 1.0f || v > 5.0f) return fallback;
+        return v;
+    }
+
+    private static Object[] readSettingsFromXPrefs() {
+        try {
+            if (sXPrefs == null) {
+                XSharedPreferences p = new XSharedPreferences(MODULE_PKG, PREF_NAME);
+                p.makeWorldReadable();
+                sXPrefs = p;
+            }
+            sXPrefs.reload();
+            if (!sXPrefs.getFile().canRead()) {
+                return null;
+            }
+            Object[] out = defaultSettings();
+            out[0] = sXPrefs.getBoolean("pref_global_enabled", true);
+            out[1] = sXPrefs.getBoolean("pref_nokill_enabled", true);
+            out[2] = sXPrefs.getBoolean("pref_show_toasts", true);
+            String lang = sXPrefs.getString("pref_language", "en");
+            out[3] = ("vi".equals(lang) || "Tiếng Việt".equals(lang)) ? "vi" : "en";
+            out[4] = sXPrefs.getBoolean("pref_global_mode_enabled", false);
+            out[5] = sXPrefs.getBoolean("pref_hide_energy_cube", false);
+            out[6] = sXPrefs.getBoolean("pref_super_resolution_enabled", false);
+            out[7] = sXPrefs.getBoolean("pref_watermark_length_enabled", false);
+            out[8] = sXPrefs.getBoolean("pref_small_window_enabled", false);
+            out[9] = sXPrefs.getBoolean("pref_gyro_sensitivity_enabled", false);
+            out[10] = sXPrefs.getBoolean("pref_shoulder_trigger_enabled", false);
+            out[11] = sXPrefs.getBoolean("pref_all_plugins_enabled", false);
+            out[12] = sXPrefs.getBoolean("pref_diablo_super_res_enabled", false);
+            out[13] = sXPrefs.getBoolean("pref_device_features_enabled", false);
+            out[14] = sXPrefs.getBoolean("pref_play_mode_unlock_enabled", false);
+            out[15] = sXPrefs.getBoolean("pref_touch_display_audio_enabled", false);
+            out[16] = sXPrefs.getBoolean("pref_rapid_fire_2x_enabled", false);
+            out[17] = sXPrefs.getBoolean("pref_gamespace_limits_enabled", false);
+            out[18] = sXPrefs.getBoolean("pref_macro_mouse_unlock_enabled", false);
+            out[19] = sXPrefs.getBoolean("pref_game_stretch_enabled", false);
+            out[20] = sXPrefs.getBoolean("pref_split_screen_unlock_enabled", false);
+            out[21] = sXPrefs.getBoolean("pref_camera_zoom_slomo_enabled", false);
+            out[22] = sXPrefs.getBoolean("pref_camera_live_photo_enabled", false);
+            out[23] = sXPrefs.getBoolean("pref_face_brightness_enabled", false);
+            out[24] = sXPrefs.getBoolean("pref_custom_mode_fix_enabled", false);
+            out[25] = sXPrefs.getBoolean("pref_gamespace_autosync_enabled", false);
+            out[26] = sXPrefs.getBoolean("pref_volume_lock_enabled", false);
+            out[27] = sXPrefs.getBoolean("pref_zram_24gb_enabled", false);
+            out[28] = clampMult(sXPrefs.getFloat("pref_gyro_multiplier", 1.0f), 1.0f);
+            out[29] = clampMult(sXPrefs.getFloat("pref_rapid_fire_multiplier", 2.0f), 2.0f);
+            out[30] = clampMult(sXPrefs.getFloat("pref_mouse_multiplier", 2.0f), 2.0f);
+            return out;
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    public static Object[] getSettings() {
+        Context context = AndroidAppHelper.currentApplication();
+        Object[] res = querySettingsFromContext(context);
+        if (res != null) return res;
+        res = readSettingsFromXPrefs();
+        if (res != null) return res;
+        return defaultSettings();
+    }
+
+    public static Object[] getSettingsFastForSystem() {
+        long now = SystemClock.uptimeMillis();
+        Object[] cached = sSystemCachedSettings;
+        if (cached != null && (now - sSystemCacheTimeMs) < SYSTEM_CACHE_TTL_MS) {
+            return cached;
+        }
+        if (!sSystemRefreshScheduled) {
+            sSystemRefreshScheduled = true;
+            ensureSystemBgHandler().post(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        Object[] loaded = null;
+                        try {
+                            Class<?> atCls = Class.forName("android.app.ActivityThread");
+                            Object at = atCls.getMethod("currentActivityThread").invoke(null);
+                            if (at != null) {
+                                Context sysCtx = (Context) atCls.getMethod("getSystemContext").invoke(at);
+                                loaded = querySettingsFromContext(sysCtx);
+                            }
+                        } catch (Throwable ignored) {
+                        }
+                        if (loaded == null) {
+                            loaded = readSettingsFromXPrefs();
+                        }
+                        if (loaded != null) {
+                            sSystemCachedSettings = loaded;
+                        } else if (sSystemCachedSettings == null) {
+                            sSystemCachedSettings = defaultSettings();
+                        }
+                        sSystemCacheTimeMs = SystemClock.uptimeMillis();
+                    } finally {
+                        sSystemRefreshScheduled = false;
+                    }
+                }
+            });
+        }
+        if (cached != null) return cached;
+        Object[] xp = readSettingsFromXPrefs();
+        if (xp != null) {
+            sSystemCachedSettings = xp;
+            sSystemCacheTimeMs = now;
+            return xp;
+        }
+        return defaultSettings();
+    }
+
+    private static Handler ensureSystemBgHandler() {
+        Handler h = sSystemBgHandler;
+        if (h == null) {
+            synchronized (HookUtils.class) {
+                h = sSystemBgHandler;
+                if (h == null) {
+                    HandlerThread ht = new HandlerThread("NubiaToolkitSysPrefs");
+                    ht.start();
+                    h = new Handler(ht.getLooper());
+                    sSystemBgHandler = h;
+                }
+            }
+        }
+        return h;
+    }
+
+    public static boolean isFlagEnabled(Object[] settings, int index) {
+        return settings != null && settings.length > index
+                && Boolean.TRUE.equals(settings[0])
+                && Boolean.TRUE.equals(settings[index]);
+    }
+
+    public static float getFloatSetting(Object[] settings, int index, float fallback) {
+        if (settings != null && settings.length > index && settings[index] instanceof Float) {
+            return clampMult((Float) settings[index], fallback);
+        }
+        return fallback;
+    }
+
     public static boolean hookFirstMatchingMethod(
             ClassLoader classLoader,
             String className,
@@ -145,9 +312,6 @@ public class HookUtils {
         return null;
     }
 
-    /**
-     * Set the first existing boolean field matching candidateNames on target object (walks superclasses).
-     */
     public static boolean setBooleanFieldFirst(Object target, String[] candidateNames, boolean value) {
         if (target == null || candidateNames == null) return false;
         for (String name : candidateNames) {
@@ -170,10 +334,24 @@ public class HookUtils {
         return false;
     }
 
-    /**
-     * Display a toast message on the main thread.
-     * @param message Message to display
-     */
+    public static Object getObjectFieldFirst(Object target, String[] candidateNames) {
+        if (target == null || candidateNames == null) return null;
+        for (String name : candidateNames) {
+            Class<?> c = target.getClass();
+            while (c != null) {
+                try {
+                    Field f = c.getDeclaredField(name);
+                    f.setAccessible(true);
+                    return f.get(target);
+                } catch (NoSuchFieldException ignored) {
+                } catch (Throwable ignored) {
+                }
+                c = c.getSuperclass();
+            }
+        }
+        return null;
+    }
+
     public static void showToast(final String message) {
         new Handler(Looper.getMainLooper()).post(new Runnable() {
             @Override
@@ -187,17 +365,11 @@ public class HookUtils {
         });
     }
 
-    /**
-     * Get localized message for "Prevent Automatic Cleaning" toast.
-     */
     public static String getLocalizedNoKillToast(String lang) {
         if ("vi".equals(lang) || "1".equals(lang)) return "Đã chặn dọn dẹp tự động";
         return "Prevent Automatic Cleaning";
     }
 
-    /**
-     * Get localized message for "Global Game Mode" toast.
-     */
     public static String getLocalizedGlobalGameModeToast(String lang) {
         if ("vi".equals(lang) || "1".equals(lang)) return "Chế độ Game Toàn Cầu đang bật";
         return "Global Game Mode Active";

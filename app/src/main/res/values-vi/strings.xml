@@ -14,6 +14,16 @@
     <string name="status_hint_xposed">(Hãy bật module và khởi động lại)</string>
     <string name="status_error_pkg_missing">⚠️ Không tìm thấy GameAssist</string>
     <string name="status_error_pkg_disabled">⚠️ GameAssist đang bị TẮT</string>
+    <string name="status_error_space_pkg_missing">⚠️ Không tìm thấy GameSpace</string>
+    <string name="status_error_space_pkg_disabled">⚠️ GameSpace đang bị TẮT</string>
+    <string name="status_error_camera_missing">⚠️ Không tìm thấy Nubia Camera (com.android.camera)</string>
+    <string name="status_error_camera_disabled">⚠️ Nubia Camera đang bị TẮT</string>
+    <string name="status_error_face_missing">⚠️ Không tìm thấy Mở khóa khuôn mặt (com.zte.faceverify)</string>
+    <string name="status_error_face_disabled">⚠️ Mở khóa khuôn mặt đang bị TẮT</string>
+    <string name="status_error_macro_missing">⚠️ Không tìm thấy KeyMapCenter / PluginTrigger</string>
+    <string name="status_error_macro_disabled">⚠️ KeyMapCenter / PluginTrigger đang bị TẮT</string>
+    <string name="status_error_settings_missing">⚠️ Không tìm thấy Cài đặt (com.android.settings)</string>
+    <string name="status_error_settings_disabled">⚠️ Ứng dụng Cài đặt đang bị TẮT</string>
     <string name="status_hint_enable">(Hãy bật trong Cài đặt)</string>
     
     <!-- Feature: Global -->
@@ -31,6 +41,55 @@
     <string name="desc_feature_watermark_length">Bỏ giới hạn độ dài watermark (Lên tới 1000)</string>
     <string name="label_feature_small_window">Mở khóa cửa sổ nhỏ</string>
     <string name="desc_feature_small_window">Cho phép mở tất cả ứng dụng trong cửa sổ nhỏ</string>
+    <string name="label_feature_gyro_sensitivity">Mở khóa độ nhạy Con quay hồi chuyển</string>
+    <string name="desc_feature_gyro_sensitivity">Bỏ giới hạn whitelist để bật chỉnh độ nhạy Gyro cho mọi game</string>
+    <string name="label_feature_shoulder_trigger">Mở khóa toàn bộ Phím Vai (Trigger)</string>
+    <string name="desc_feature_shoulder_trigger">Gỡ chặn phím vai, mở khóa chế độ bị ẩn và bỏ blacklist keylink trên mọi game</string>
+    <string name="label_feature_all_plugins">Mở khóa toàn bộ Plugin GameAssist</string>
+    <string name="desc_feature_all_plugins">Bỏ whitelist/blacklist cho Hunting Mode, rung 4D, AI Trigger, Range Line, Aim Helper…</string>
+    <string name="label_feature_diablo_super_res">Chạy song song Diablo / Cân bằng + Siêu phân giải</string>
+    <string name="desc_feature_diablo_super_res">Cho phép bật Superior Pic Quality cùng lúc với chế độ Diablo, Cân bằng và Tiết kiệm</string>
+    <string name="label_feature_device_features">Mở khóa tính năng thiết bị bị ẩn</string>
+    <string name="desc_feature_device_features">Mở Diablo plugin, bộ lọc hiển thị, Sound Probe, Custom Mode, Mipmap LOD &amp; cập nhật GPU</string>
+    <string name="label_feature_play_mode_unlock">Mở khóa X-Gravity &amp; Ngoại vi</string>
+    <string name="desc_feature_play_mode_unlock">Gỡ chặn chuột/phím, tay cầm và chiếu màn hình (Delta Force, Minecraft…)</string>
+    <string name="label_feature_touch_display_audio">Mở khóa Touch AI, Sharpen &amp; DTS:X</string>
+    <string name="desc_feature_touch_display_audio">Bỏ whitelist cho Touch Partition AI, Precision Control, Sharpen Display và DTS:X Ultra</string>
+    <string name="label_feature_rapid_fire_2x">Nhân tốc độ Rapid Fire (Tùy chỉnh)</string>
+    <string name="desc_feature_rapid_fire_2x">Nhân tốc độ bắn liên thanh (multi-click) phím vai trigger theo hệ số tùy chỉnh (1.0x–5.0x)</string>
+    <string name="label_gyro_multiplier">Hệ số Gyro:</string>
+    <string name="label_rapid_fire_multiplier">Hệ số Rapid Fire:</string>
+    <string name="label_mouse_multiplier">Hệ số Chuột:</string>
+    <string name="label_feature_custom_mode_fix">Sửa lỗi UI Chế độ Hiệu năng Tùy chỉnh</string>
+    <string name="desc_feature_custom_mode_fix">Sửa crash TextViewZTE trong GameSpace và căn đều lề 4 nút chế độ ngang trong GameAssist</string>
+    <string name="label_feature_gamespace_autosync">Tự động sao lưu &amp; khôi phục Game Space</string>
+    <string name="desc_feature_gamespace_autosync">Tự sao lưu danh sách game đã thêm vào Game Space và khôi phục lại nếu bị mất sau Safe Mode</string>
+    <string name="label_feature_volume_lock">Khóa Âm lượng (Max hoặc Tắt tiếng)</string>
+    <string name="desc_feature_volume_lock">Ép âm lượng Chuông, Thông báo, Hệ thống &amp; Báo thức chỉ ở MAX hoặc Tắt (giữ nguyên Media; cần scope android + SystemUI)</string>
+    <string name="label_feature_zram_24gb">Mở khóa thanh trượt RAM Mở rộng (ZRAM) 24 GB</string>
+    <string name="desc_feature_zram_24gb">Mở giới hạn thanh trượt RAM mở rộng &amp; persist.zte.mindsync.zram.wb_size lên tối đa 24 GB (1–24 GB)</string>
+    <string name="label_feature_gamespace_limits">Gỡ giới hạn Game Space</string>
+    <string name="desc_feature_gamespace_limits">Mở rộng 64 slot cấu hình hiệu năng tùy chỉnh, tắt khóa thời gian &amp; cấm thanh trạng thái/điều hướng</string>
+    <string name="title_category_system">KHUNG HỆ THỐNG &amp; SYSTEM UI</string>
+    <string name="subtitle_category_system">Phạm vi: android &amp; com.android.systemui — Khởi động lại sau lần bật đầu. Đồng thời hỗ trợ Gyro LcdTouchCtrl.</string>
+    <string name="title_category_settings">CÀI ĐẶT (com.android.settings)</string>
+    <string name="subtitle_category_settings">Phạm vi: Cài đặt (com.android.settings) — Buộc dừng Cài đặt sau khi bật/tắt.</string>
+    <string name="title_category_camera">NUBIA CAMERA</string>
+    <string name="title_category_face">MỞ KHÓA KHUÔN MẶT</string>
+    <string name="title_category_macro">KEYMAP &amp; PLUGIN TRIGGER</string>
+    <string name="subtitle_category_macro">Phạm vi: KeyMapCenter, GamePluginTrigger &amp; NubiaGameHelperModule</string>
+    <string name="label_feature_macro_mouse_unlock">Mở khóa Macro &amp; Độ nhạy Chuột</string>
+    <string name="desc_feature_macro_mouse_unlock">Chỉnh hệ số chuột KeyMapCenter (1.0x–5.0x), gỡ giới hạn 2 bước macro, mở khóa Đồng hồ &amp; PluginTrigger</string>
+    <string name="label_feature_game_stretch">Kéo giãn Fullscreen (Free Screen)</string>
+    <string name="desc_feature_game_stretch">Bỏ viền đen kéo đầy màn hình cho chế độ Free Screen &amp; ẩn mũi tên (cần scope Khung hệ thống)</string>
+    <string name="label_feature_split_screen_unlock">Mở khóa Chia đôi màn hình mọi app</string>
+    <string name="desc_feature_split_screen_unlock">Gỡ blacklist chia đôi màn hình cho game &amp; app hệ thống (cần scope Khung hệ thống &amp; khởi động lại)</string>
+    <string name="label_feature_camera_zoom_slomo">Camera Zoom 100x &amp; Slomo 1920fps</string>
+    <string name="desc_feature_camera_zoom_slomo">Mở khóa zoom số 20x/50x/100x và quay chậm nội suy 1920fps trên Nubia Camera</string>
+    <string name="label_feature_camera_live_photo">Camera Live Photo &amp; Flash Selfie</string>
+    <string name="desc_feature_camera_live_photo">Mở khóa Live Photo và đèn flash màn hình selfie kèm bảng chọn màu RGB trên Nubia Camera</string>
+    <string name="label_feature_face_brightness">Tăng sáng tối đa Mở khóa Khuôn mặt</string>
+    <string name="desc_feature_face_brightness">Ép độ sáng tối đa khi nhận diện khuôn mặt để mở nhanh hơn trong tối</string>
     <string name="msg_changes_instant">Thay đổi áp dụng ngay lập tức</string>
 
     <!-- Settings Items -->
@@ -61,4 +120,11 @@
     <string name="msg_reminder_force_stop_helper">Vui lòng buộc dừng Game Helper để áp dụng thay đổi</string>
     <string name="msg_reminder_force_stop_space">Vui lòng buộc dừng Game Space để áp dụng thay đổi</string>
     <string name="msg_reminder_force_stop_both">Vui lòng buộc dừng các ứng dụng để áp dụng thay đổi</string>
+    <string name="msg_force_stop_camera">Đã dừng Camera để áp dụng</string>
+    <string name="msg_reminder_force_stop_camera">Vui lòng buộc dừng Camera để áp dụng thay đổi</string>
+    <string name="msg_force_stop_face">Đã dừng Mở khóa khuôn mặt để áp dụng</string>
+    <string name="msg_reminder_force_stop_face">Vui lòng buộc dừng Mở khóa khuôn mặt để áp dụng</string>
+    <string name="msg_force_stop_settings">Đã dừng Cài đặt để áp dụng</string>
+    <string name="msg_reminder_force_stop_settings">Vui lòng buộc dừng Cài đặt để áp dụng thay đổi</string>
+    <string name="msg_system_scope_hint">Hãy tích chọn Khung hệ thống (android) &amp; SystemUI trong LSPosed và khởi động lại nếu bật lần đầu</string>
 </resources>

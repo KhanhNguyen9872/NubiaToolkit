@@ -27,6 +27,25 @@ public class HookEntry implements IXposedHookLoadPackage {
         hooks.add(new SuperResolutionHook());
         hooks.add(new WatermarkLengthHook());
         hooks.add(new SmallWindowHook());
+        hooks.add(new GyroscopeSensitivityHook());
+        hooks.add(new ShoulderTriggerHook());
+        hooks.add(new AllPluginsHook());
+        hooks.add(new DiabloSuperResHook());
+        hooks.add(new DeviceFeaturesHook());
+        hooks.add(new PlayModeUnlockHook());
+        hooks.add(new TouchDisplayAudioHook());
+        hooks.add(new RapidFireHook());
+        hooks.add(new GameSpaceLimitsHook());
+        hooks.add(new MacroMouseHook());
+        hooks.add(new GameStretchHook());
+        hooks.add(new SplitScreenUnlockHook());
+        hooks.add(new CameraZoomSlomoHook());
+        hooks.add(new CameraLivePhotoHook());
+        hooks.add(new FaceBrightnessHook());
+        hooks.add(new CustomModeFixHook());
+        hooks.add(new GameSpaceAutoSyncHook());
+        hooks.add(new VolumeLockHook());
+        hooks.add(new ZramSliderHook());
     }
     
     @Override
