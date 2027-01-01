@@ -117,7 +117,7 @@
     <string name="label_feature_camera_thermal_limit">解除相机温控与低电量限制</string>
     <string name="desc_feature_camera_thermal_limit">绕过高温禁用闪光灯/强制退出，并解除低电量 HDR 与录像限制</string>
     <string name="label_feature_camera_pro_modes">解锁相机专业、街拍、RAW 与星空模式</string>
-    <string name="desc_feature_camera_pro_modes">解锁人文街拍、Z 系列水印、DNG/夜景/星空 RAW、AI 月亮、希区柯克、多摄同录、4K120/8K、快门静音与调试菜单</string>
+    <string name="desc_feature_camera_pro_modes">解锁人文街拍、Z 系列水印、DNG/夜景/星空 RAW、AI 月亮、希区柯克、多摄同录、4K120/8K 与快门静音</string>
     <string name="label_feature_gamespace_extra">解锁竖屏肩键、高光回放与超频开关</string>
     <string name="desc_feature_gamespace_extra">支持竖屏肩键、自动高光/死亡回放、资源预下载、超频界面、高触控采样率与自定义背景音乐</string>
     <string name="label_feature_gameassist_extra">解锁更多游戏助手插件与主机模式</string>

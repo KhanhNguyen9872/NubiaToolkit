@@ -115,7 +115,7 @@
     <string name="label_feature_camera_thermal_limit">Gỡ khóa Nhiệt độ &amp; Pin yếu Camera</string>
     <string name="desc_feature_camera_thermal_limit">Bỏ chặn đèn Flash/thoát Camera khi nóng máy và gỡ khóa HDR/chụp khi pin yếu</string>
     <string name="label_feature_camera_pro_modes">Mở khóa Chế độ Pro, Street, RAW &amp; Chụp Sao</string>
-    <string name="desc_feature_camera_pro_modes">Mở Street Mode, watermark dòng Z, RAW DNG/Đêm/Sao, AI Moon, Hitchcock, Quay 2 cam, 4K120/8K, tắt tiếng màn trập &amp; Debug</string>
+    <string name="desc_feature_camera_pro_modes">Mở Street Mode, watermark dòng Z, RAW DNG/Đêm/Sao, AI Moon, Hitchcock, Quay 2 cam, 4K120/8K &amp; tắt tiếng màn trập</string>
     <string name="label_feature_gamespace_extra">Mở Phím vai dọc, Highlight &amp; Overclock UI</string>
     <string name="desc_feature_gamespace_extra">Dùng phím vai ở màn hình dọc, tự ghi Highlight/Death Replay, tải trước tài nguyên, Overclock UI, lấy mẫu cảm ứng cao &amp; nhạc nền</string>
     <string name="label_feature_gameassist_extra">Mở thêm Plugin GameAssist &amp; Host Mode</string>

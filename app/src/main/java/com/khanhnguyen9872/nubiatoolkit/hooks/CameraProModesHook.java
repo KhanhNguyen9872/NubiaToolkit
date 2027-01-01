@@ -24,7 +24,6 @@ public class CameraProModesHook extends BaseHook {
         "hasAudioSoundMute",
         "hasHistogramWarning",
         "hasFrontProCameraPick",
-        "hasDebugMode",
         // RAW / Night / Astro / Moon
         "hasDngMode",
         "hasNightSceneRawCapture",

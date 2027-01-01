@@ -116,7 +116,7 @@
     <string name="label_feature_camera_thermal_limit">Bypass Camera Thermal &amp; Battery Limits</string>
     <string name="desc_feature_camera_thermal_limit">Disable high-temperature flash/camera lockouts and low-battery HDR/recording blocks</string>
     <string name="label_feature_camera_pro_modes">Unlock Camera Pro, Street, RAW &amp; Astro Modes</string>
-    <string name="desc_feature_camera_pro_modes">Unlock Street Mode, Z-series watermarks, DNG/Night/Astro RAW, AI Moon, Hitchcock, Multi-Record, 4K120/8K, Shutter Mute &amp; Debug</string>
+    <string name="desc_feature_camera_pro_modes">Unlock Street Mode, Z-series watermarks, DNG/Night/Astro RAW, AI Moon, Hitchcock, Multi-Record, 4K120/8K &amp; Shutter Mute</string>
     <string name="label_feature_gamespace_extra">Unlock Portrait Triggers, Highlight &amp; Overclock UI</string>
     <string name="desc_feature_gamespace_extra">Enable shoulder triggers in portrait mode, auto Highlight/Death Replay, Resource Pre-Download, Overclock UI, High Touch Rate &amp; Custom BGM</string>
     <string name="label_feature_gameassist_extra">Unlock Extra GameAssist Plugins &amp; Host Mode</string>

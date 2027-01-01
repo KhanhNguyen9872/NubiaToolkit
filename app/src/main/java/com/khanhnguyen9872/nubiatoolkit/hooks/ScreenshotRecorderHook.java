@@ -63,15 +63,18 @@ public class ScreenshotRecorderHook extends BaseHook {
             XposedBridge.log("NubiaToolkit: ScreenshotRecorderHook RecordProfileHelper failed: " + t.getMessage());
         }
 
-        // 2. Expand long screenshot scroll height and bypass long-capture restrictions
+        // 2. Expand long screenshot max scroll height safely (without breaking auto-stop)
         try {
             Class<?> modelCls = XposedHelpers.findClassIfExists(
                     "com.android.ztescreenshot.longcapture.supersnap.model.LongSnapModel", cl);
             if (modelCls != null) {
-                XposedBridge.hookAllMethods(modelCls, "isMaxHeightReached", new XC_MethodHook() {
+                XposedBridge.hookAllMethods(modelCls, "initLongSnapMaxLength", new XC_MethodHook() {
                     @Override
-                    protected void beforeHookedMethod(MethodHookParam param) {
-                        if (isEnabled()) param.setResult(false);
+                    protected void afterHookedMethod(MethodHookParam param) {
+                        if (!isEnabled()) return;
+                        Object r = param.getResult();
+                        int cur = (r instanceof Integer) ? (Integer) r : 0;
+                        if (cur < 60000) param.setResult(60000);
                     }
                 });
                 XposedBridge.hookAllMethods(modelCls, "getMaxScrollHeight", new XC_MethodHook() {

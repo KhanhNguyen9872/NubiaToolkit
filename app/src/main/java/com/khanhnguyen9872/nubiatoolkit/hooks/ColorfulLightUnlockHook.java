@@ -50,17 +50,7 @@ public class ColorfulLightUnlockHook extends BaseHook {
             Class<?> lc = XposedHelpers.findClassIfExists("cn.nubia.colorfullight.config.LightingConfig", cl);
             if (lc != null) XposedBridge.hookAllMethods(lc, "isEnableType", retTrue);
         } catch (Throwable ignored) {}
-
-        try {
-            Class<?> frag = XposedHelpers.findClassIfExists("cn.nubia.colorfullight.fragment.PhoneLampsFragment", cl);
-            if (frag != null) {
-                XposedBridge.hookAllMethods(frag, "removePreferencesUnsupportedByDevice", new XC_MethodHook() {
-                    @Override
-                    protected void beforeHookedMethod(MethodHookParam param) {
-                        if (isEnabled()) param.setResult(null);
-                    }
-                });
-            }
-        } catch (Throwable ignored) {}
+        // Note: Do NOT skip PhoneLampsFragment.removePreferencesUnsupportedByDevice(), as it is
+        // responsible for initializing mNightModePref and mBrightnessPref before checking DeviceUtils.
     }
 }
