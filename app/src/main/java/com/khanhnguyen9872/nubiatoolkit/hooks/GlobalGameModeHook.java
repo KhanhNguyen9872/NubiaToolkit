@@ -1,77 +1,54 @@
 package com.khanhnguyen9872.nubiatoolkit.hooks;
 
 import de.robv.android.xposed.XC_MethodHook;
-import de.robv.android.xposed.XposedHelpers;
 import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam;
 
 /**
  * Hook module for "Global Game Mode" feature - treats all apps as game apps.
+ * Supports both REDMAGIC OS 10 (unobfuscated) and REDMAGIC OS 11 (R8-obfuscated GameAssist).
  */
 public class GlobalGameModeHook extends BaseHook {
-    
+
     @Override
     public boolean shouldHook(LoadPackageParam lpparam) {
         return lpparam.packageName.equals("cn.nubia.gameassist");
     }
-    
+
     @Override
     public void hook(LoadPackageParam lpparam) throws Throwable {
-        hookGameCheckSingleArg(lpparam);
-        hookGameCheckTwoArgs(lpparam);
-    }
-    
-    /**
-     * Hook GameCheck.isGameSpaceListApp(String) - single argument variant
-     */
-    private void hookGameCheckSingleArg(LoadPackageParam lpparam) {
-        try {
-            XposedHelpers.findAndHookMethod(
-                "com.zte.gameassist.common.GameCheck",
-                lpparam.classLoader,
-                "isGameSpaceListApp",
-                String.class,
-                new XC_MethodHook() {
-                    @Override
-                    protected void beforeHookedMethod(MethodHookParam param) {
-                        Object[] settings = HookUtils.getSettings();
-                        boolean globalEnabled = (Boolean) settings[0];
-                        boolean globalModeEnabled = (Boolean) settings[4];
+        XC_MethodHook callback = new XC_MethodHook() {
+            @Override
+            protected void beforeHookedMethod(MethodHookParam param) {
+                Object[] settings = HookUtils.getSettings();
+                boolean globalEnabled = (Boolean) settings[0];
+                boolean globalModeEnabled = (Boolean) settings[4];
 
-                        if (globalEnabled && globalModeEnabled) {
-                            param.setResult(true);
-                        }
-                    }
-                });
-        } catch (Throwable t) {
-            // Silently fail - method might not exist on all variants
-        }
-    }
-    
-    /**
-     * Hook GameCheck.isGameSpaceListApp(String, int) - two arguments variant
-     */
-    private void hookGameCheckTwoArgs(LoadPackageParam lpparam) {
-        try {
-            XposedHelpers.findAndHookMethod(
-                "com.zte.gameassist.common.GameCheck",
-                lpparam.classLoader,
-                "isGameSpaceListApp",
-                String.class,
-                int.class,
-                new XC_MethodHook() {
-                    @Override
-                    protected void beforeHookedMethod(MethodHookParam param) {
-                        Object[] settings = HookUtils.getSettings();
-                        boolean globalEnabled = (Boolean) settings[0];
-                        boolean globalModeEnabled = (Boolean) settings[4];
+                if (globalEnabled && globalModeEnabled) {
+                    param.setResult(true);
+                }
+            }
+        };
 
-                        if (globalEnabled && globalModeEnabled) {
-                            param.setResult(true);
-                        }
-                    }
-                });
-        } catch (Throwable t) {
-            // Silently fail - method might not exist on all variants
-        }
+        // OS 10: isGameSpaceListApp(String) -> boolean | OS 11 (v16.5): h(String) -> boolean
+        HookUtils.hookFirstMatchingMethod(
+            lpparam.classLoader,
+            "com.zte.gameassist.common.GameCheck",
+            new String[]{"isGameSpaceListApp", "h"},
+            boolean.class,
+            new Class<?>[]{String.class},
+            true,
+            callback
+        );
+
+        // OS 10: isGameSpaceListApp(String, int) -> boolean | OS 11 (v16.5): i(String, int) -> boolean
+        HookUtils.hookFirstMatchingMethod(
+            lpparam.classLoader,
+            "com.zte.gameassist.common.GameCheck",
+            new String[]{"isGameSpaceListApp", "i"},
+            boolean.class,
+            new Class<?>[]{String.class, int.class},
+            true,
+            callback
+        );
     }
 }

@@ -42,8 +42,8 @@ public class SettingsProvider extends ContentProvider {
         boolean superResolution = prefs.getBoolean(KEY_SUPER_RESOLUTION, false);
         boolean watermarkLength = prefs.getBoolean(KEY_WATERMARK_LENGTH, false);
         boolean smallWindow = prefs.getBoolean(KEY_SMALL_WINDOW, false);
-        String language = prefs.getString("pref_language", "English");
-        int langCode = language.equals("Tiếng Việt") ? 1 : 0;
+        String language = prefs.getString(KEY_LANGUAGE, "en");
+        String langCode = ("vi".equals(language) || "Tiếng Việt".equals(language)) ? "vi" : "en";
 
         cursor.addRow(new Object[]{
             global ? 1 : 0, 

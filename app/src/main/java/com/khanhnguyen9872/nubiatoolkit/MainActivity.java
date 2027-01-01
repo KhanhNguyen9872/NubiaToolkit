@@ -146,7 +146,7 @@ public class MainActivity extends Activity {
         switchSuperResolution.setOnCheckedChangeListener((buttonView, isChecked) -> {
             prefs.edit().putBoolean(KEY_SUPER_RESOLUTION, isChecked).apply();
             fixPermissions();
-            forceStopPackage("cn.nubia.gameassist", R.string.msg_force_stop_helper, R.string.msg_reminder_force_stop_helper);
+            forceStopPackages(R.string.msg_force_stop_both, R.string.msg_reminder_force_stop_both, "cn.nubia.gameassist", "cn.nubia.gamelauncher");
         });
 
         switchWatermarkLength.setOnCheckedChangeListener((buttonView, isChecked) -> {

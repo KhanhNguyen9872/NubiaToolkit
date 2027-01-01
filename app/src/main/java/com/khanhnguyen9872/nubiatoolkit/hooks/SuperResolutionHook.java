@@ -1,21 +1,24 @@
 package com.khanhnguyen9872.nubiatoolkit.hooks;
 
+import android.content.Context;
+
 import de.robv.android.xposed.XC_MethodHook;
 import de.robv.android.xposed.XposedBridge;
 import de.robv.android.xposed.XposedHelpers;
 import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam;
 
 /**
- * Hook module for "Super Resolution" feature - enables Super Resolution on unsupported devices.
+ * Hook module for "Super Resolution" feature - enables Super Resolution on unsupported devices/apps.
+ * Supports both REDMAGIC OS 10 and REDMAGIC OS 11 (R8-obfuscated GameAssist + unobfuscated GameSpace).
  */
 public class SuperResolutionHook extends BaseHook {
-    
+
     @Override
     public boolean shouldHook(LoadPackageParam lpparam) {
-        return lpparam.packageName.equals("cn.nubia.gameassist") || 
+        return lpparam.packageName.equals("cn.nubia.gameassist") ||
                lpparam.packageName.equals("cn.nubia.gamelauncher");
     }
-    
+
     @Override
     public void hook(LoadPackageParam lpparam) throws Throwable {
         if (lpparam.packageName.equals("cn.nubia.gameassist")) {
@@ -28,190 +31,153 @@ public class SuperResolutionHook extends BaseHook {
             hookSuperResolutionHelper(lpparam);
         }
     }
-    
+
+    private boolean isSuperResEnabled() {
+        Object[] settings = HookUtils.getSettings();
+        return (Boolean) settings[0] && (Boolean) settings[6];
+    }
+
     /**
-     * Hook PluginUtils methods to enable Super Resolution support
+     * Hook PluginUtils methods to enable Super Resolution support.
+     * OS 10: getGfrcCapByPkg / isSupportResolutionOld / isSupportResolutionSettingsInXml / supportResolution
+     * OS 11 (v16.5): e(String)->I / h()->Z / i()->Z / p(String)->Z
      */
     private void hookPluginUtils(LoadPackageParam lpparam) {
-        try {
-            // Hook getGfrcCapByPkg(String) to return 1 (supported)
-            XposedHelpers.findAndHookMethod(
-                "cn.nubia.gameassist.plugin.PluginUtils",
-                lpparam.classLoader,
-                "getGfrcCapByPkg",
-                String.class,
-                new XC_MethodHook() {
-                    @Override
-                    protected void beforeHookedMethod(MethodHookParam param) {
-                        Object[] settings = HookUtils.getSettings();
-                        boolean globalEnabled = (Boolean) settings[0];
-                        boolean superResEnabled = (Boolean) settings[6];
+        String cls = "cn.nubia.gameassist.plugin.PluginUtils";
 
-                        if (globalEnabled && superResEnabled) {
-                            param.setResult(1); // 1 = Supported
-                        }
+        HookUtils.hookFirstMatchingMethod(
+            lpparam.classLoader, cls,
+            new String[]{"getGfrcCapByPkg", "e"},
+            int.class, new Class<?>[]{String.class}, true,
+            new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) {
+                    if (isSuperResEnabled()) {
+                        param.setResult(1);
                     }
-                });
+                }
+            }
+        );
 
-            // Hook isSupportResolutionOld() -> true
-            XposedHelpers.findAndHookMethod(
-                "cn.nubia.gameassist.plugin.PluginUtils",
-                lpparam.classLoader,
-                "isSupportResolutionOld",
-                new XC_MethodHook() {
-                    @Override
-                    protected void beforeHookedMethod(MethodHookParam param) {
-                        Object[] settings = HookUtils.getSettings();
-                        if ((Boolean) settings[0] && (Boolean) settings[6]) {
-                            param.setResult(true);
-                        }
-                    }
-                });
+        XC_MethodHook returnTrue = new XC_MethodHook() {
+            @Override
+            protected void beforeHookedMethod(MethodHookParam param) {
+                if (isSuperResEnabled()) {
+                    param.setResult(true);
+                }
+            }
+        };
 
-            // Hook isSupportResolutionSettingsInXml() -> true
-            XposedHelpers.findAndHookMethod(
-                "cn.nubia.gameassist.plugin.PluginUtils",
-                lpparam.classLoader,
-                "isSupportResolutionSettingsInXml",
-                new XC_MethodHook() {
-                    @Override
-                    protected void beforeHookedMethod(MethodHookParam param) {
-                        Object[] settings = HookUtils.getSettings();
-                        if ((Boolean) settings[0] && (Boolean) settings[6]) {
-                            param.setResult(true);
-                        }
-                    }
-                });
+        HookUtils.hookFirstMatchingMethod(
+            lpparam.classLoader, cls,
+            new String[]{"isSupportResolutionOld", "h"},
+            boolean.class, new Class<?>[0], false,
+            returnTrue
+        );
 
-            // Hook supportResolution(String) -> true
-            XposedHelpers.findAndHookMethod(
-                "cn.nubia.gameassist.plugin.PluginUtils",
-                lpparam.classLoader,
-                "supportResolution",
-                String.class,
-                new XC_MethodHook() {
-                    @Override
-                    protected void beforeHookedMethod(MethodHookParam param) {
-                        Object[] settings = HookUtils.getSettings();
-                        if ((Boolean) settings[0] && (Boolean) settings[6]) {
-                            param.setResult(true);
-                        }
-                    }
-                });
+        HookUtils.hookFirstMatchingMethod(
+            lpparam.classLoader, cls,
+            new String[]{"isSupportResolutionSettingsInXml", "i"},
+            boolean.class, new Class<?>[0], false,
+            returnTrue
+        );
 
-        } catch (Throwable t) {
-            XposedBridge.log("SuperResolutionHook: PluginUtils hook failed: " + t.getMessage());
-        }
+        HookUtils.hookFirstMatchingMethod(
+            lpparam.classLoader, cls,
+            new String[]{"supportResolution", "p"},
+            boolean.class, new Class<?>[]{String.class}, true,
+            returnTrue
+        );
     }
-    
+
     /**
-     * Hook SuperResolutionTypeDataManager.getItem() to return supported values
+     * Hook SuperResolutionTypeDataManager.getItem() / d(String, String) -> String
      */
     private void hookSuperResolutionTypeDataManager(LoadPackageParam lpparam) {
-        try {
-            XposedHelpers.findAndHookMethod(
-                "cn.nubia.plugin.superresolution.SuperResolutionTypeDataManager",
-                lpparam.classLoader,
-                "getItem",
-                String.class,
-                String.class,
-                new XC_MethodHook() {
-                    @Override
-                    protected void afterHookedMethod(MethodHookParam param) {
-                        Object[] settings = HookUtils.getSettings();
-                        boolean globalEnabled = (Boolean) settings[0];
-                        boolean superResEnabled = (Boolean) settings[6];
+        HookUtils.hookFirstMatchingMethod(
+            lpparam.classLoader,
+            "cn.nubia.plugin.superresolution.SuperResolutionTypeDataManager",
+            new String[]{"getItem", "d"},
+            String.class,
+            new Class<?>[]{String.class, String.class},
+            true,
+            new XC_MethodHook() {
+                @Override
+                protected void afterHookedMethod(MethodHookParam param) {
+                    if (isSuperResEnabled()) {
+                        String type = (String) param.args[1];
+                        String result = (String) param.getResult();
 
-                        if (globalEnabled && superResEnabled) {
-                            String type = (String) param.args[1];
-                            String result = (String) param.getResult();
-
-                            // Override default/unsupported values with "1" (supported)
-                            if ("imageQuality".equals(type) && ("origin".equals(result) || result == null)) {
-                                 param.setResult("1");
-                            } else if ("frameRate".equals(type) && ("frameRate_origin".equals(result) || result == null)) {
-                                 param.setResult("1");
-                            }
+                        if ("imageQuality".equals(type) && ("origin".equals(result) || result == null)) {
+                            param.setResult("1");
+                        } else if ("frameRate".equals(type) && ("frameRate_origin".equals(result) || result == null)) {
+                            param.setResult("1");
                         }
                     }
-                });
-        } catch (Throwable t) {
-            XposedBridge.log("SuperResolutionHook: SuperResolutionTypeDataManager hook failed: " + t.getMessage());
-        }
+                }
+            }
+        );
     }
-    
+
     /**
-     * Hook ZteFeature.isSupportSuperResolution() -> true
+     * Hook ZteFeature super resolution flags (unobfuscated in OS 10 & OS 11)
      */
     private void hookZteFeature(LoadPackageParam lpparam) {
-        try {
-            XposedHelpers.findAndHookMethod(
-                "com.zte.gameassist.config.ZteFeature",
-                lpparam.classLoader,
-                "isSupportSuperResolution",
-                new XC_MethodHook() {
-                    @Override
-                    protected void beforeHookedMethod(MethodHookParam param) {
-                        Object[] settings = HookUtils.getSettings();
-                        if ((Boolean) settings[0] && (Boolean) settings[6]) {
-                            param.setResult(true);
-                        }
-                    }
-                });
+        String cls = "com.zte.gameassist.config.ZteFeature";
+        XC_MethodHook returnTrue = new XC_MethodHook() {
+            @Override
+            protected void beforeHookedMethod(MethodHookParam param) {
+                if (isSuperResEnabled()) {
+                    param.setResult(true);
+                }
+            }
+        };
 
-            // Hook isSupportSuperResolutionOld() -> true
-            XposedHelpers.findAndHookMethod(
-                "com.zte.gameassist.config.ZteFeature",
-                lpparam.classLoader,
-                "isSupportSuperResolutionOld",
-                new XC_MethodHook() {
-                    @Override
-                    protected void beforeHookedMethod(MethodHookParam param) {
-                        Object[] settings = HookUtils.getSettings();
-                        if ((Boolean) settings[0] && (Boolean) settings[6]) {
-                            param.setResult(true);
-                        }
-                    }
-                });
-        } catch (Throwable t) {
-            XposedBridge.log("SuperResolutionHook: ZteFeature hook failed: " + t.getMessage());
-        }
+        HookUtils.hookFirstMatchingMethod(lpparam.classLoader, cls, new String[]{"isSupportSuperResolution"}, boolean.class, new Class<?>[0], false, returnTrue);
+        HookUtils.hookFirstMatchingMethod(lpparam.classLoader, cls, new String[]{"isSupportSuperResolutionOld"}, boolean.class, new Class<?>[0], false, returnTrue);
+        HookUtils.hookFirstMatchingMethod(lpparam.classLoader, cls, new String[]{"isSupportSuperResolutionSettings"}, boolean.class, new Class<?>[0], false, returnTrue);
     }
-    
+
     /**
-     * Hook PluginConfig.isPluginEnable() to force return true for "super_resolution"
+     * Hook PluginConfig plugin enable checks for "super_resolution" / "super_resolution_old".
+     * OS 10: isPluginEnable(Context, String)
+     * OS 11 (v16.5): k(Context, String) -> boolean and l(Context, String, String) -> boolean
      */
     private void hookPluginConfig(LoadPackageParam lpparam) {
-        try {
-            XposedHelpers.findAndHookMethod(
-                "cn.nubia.gameassist.plugin.config.PluginConfig",
-                lpparam.classLoader,
-                "isPluginEnable",
-                android.content.Context.class,
-                String.class,
-                new XC_MethodHook() {
-                    @Override
-                    protected void beforeHookedMethod(MethodHookParam param) {
-                        String pluginName = (String) param.args[1];
-                        if ("super_resolution".equals(pluginName) || "super_resolution_old".equals(pluginName)) {
-                            Object[] settings = HookUtils.getSettings();
-                            if ((Boolean) settings[0] && (Boolean) settings[6]) {
-                                param.setResult(true);
-                            }
-                        }
+        String cls = "cn.nubia.gameassist.plugin.config.PluginConfig";
+        XC_MethodHook forceSuperResEnable = new XC_MethodHook() {
+            @Override
+            protected void beforeHookedMethod(MethodHookParam param) {
+                String pluginName = (String) param.args[1];
+                if ("super_resolution".equals(pluginName) || "super_resolution_old".equals(pluginName)) {
+                    if (isSuperResEnabled()) {
+                        param.setResult(true);
                     }
-                });
-        } catch (Throwable t) {
-            XposedBridge.log("SuperResolutionHook: PluginConfig hook failed: " + t.getMessage());
-        }
+                }
+            }
+        };
+
+        HookUtils.hookFirstMatchingMethod(
+            lpparam.classLoader, cls,
+            new String[]{"isPluginEnable", "k"},
+            boolean.class, new Class<?>[]{Context.class, String.class}, true,
+            forceSuperResEnable
+        );
+
+        // OS 11 combined plugin enable + package whitelist/blacklist check
+        HookUtils.hookFirstMatchingMethod(
+            lpparam.classLoader, cls,
+            new String[]{"l"},
+            boolean.class, new Class<?>[]{Context.class, String.class, String.class}, false,
+            forceSuperResEnable
+        );
     }
-    
+
     /**
-     * Hook SuperResolutionHelper.supportSuperResolutionByPkgName() -> true
+     * Hook GameSpace SuperResolution helpers (unobfuscated in OS 10 & OS 11)
      */
     private void hookSuperResolutionHelper(LoadPackageParam lpparam) {
         try {
-            // Hook supportSuperResolutionByPkgName(String) -> true
             XposedHelpers.findAndHookMethod(
                 "cn.nubia.gamelauncher.gamecontrolpanel.superresolution.SuperResolutionHelper",
                 lpparam.classLoader,
@@ -220,14 +186,12 @@ public class SuperResolutionHook extends BaseHook {
                 new XC_MethodHook() {
                     @Override
                     protected void beforeHookedMethod(MethodHookParam param) {
-                        Object[] settings = HookUtils.getSettings();
-                        if ((Boolean) settings[0] && (Boolean) settings[6]) {
+                        if (isSuperResEnabled()) {
                             param.setResult(true);
                         }
                     }
                 });
 
-            // Hook ControlPanelFeatureHelper.getZteFeatureMagicSuperResolution() -> true
             XposedHelpers.findAndHookMethod(
                 "cn.nubia.gamelauncher.gamecontrolpanel.utils.ControlPanelFeatureHelper",
                 lpparam.classLoader,
@@ -235,40 +199,36 @@ public class SuperResolutionHook extends BaseHook {
                 new XC_MethodHook() {
                     @Override
                     protected void beforeHookedMethod(MethodHookParam param) {
-                        Object[] settings = HookUtils.getSettings();
-                        if ((Boolean) settings[0] && (Boolean) settings[6]) {
+                        if (isSuperResEnabled()) {
                             param.setResult(true);
                         }
                     }
                 });
-
         } catch (Throwable t) {
             XposedBridge.log("SuperResolutionHook: GameLauncher hooks failed: " + t.getMessage());
         }
     }
 
     /**
-     * Hook Utils.isSmallWindowOpen() -> false
-     * This prevents the "Please close float window first" toast.
+     * Hook Utils.isSmallWindowOpen(Context) / Utils.P(Context) -> false
+     * Prevents the "Please close float window first" toast.
      */
     private void hookUtils(LoadPackageParam lpparam) {
-        try {
-            XposedHelpers.findAndHookMethod(
-                "cn.nubia.gameassist.utils.Utils",
-                lpparam.classLoader,
-                "isSmallWindowOpen",
-                android.content.Context.class,
-                new XC_MethodHook() {
-                    @Override
-                    protected void beforeHookedMethod(MethodHookParam param) {
-                        Object[] settings = HookUtils.getSettings();
-                        if ((Boolean) settings[0] && (Boolean) settings[6]) {
-                            param.setResult(false);
-                        }
+        HookUtils.hookFirstMatchingMethod(
+            lpparam.classLoader,
+            "cn.nubia.gameassist.utils.Utils",
+            new String[]{"isSmallWindowOpen", "P"},
+            boolean.class,
+            new Class<?>[]{Context.class},
+            false,
+            new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) {
+                    if (isSuperResEnabled()) {
+                        param.setResult(false);
                     }
-                });
-        } catch (Throwable t) {
-            XposedBridge.log("SuperResolutionHook: Utils hook failed: " + t.getMessage());
-        }
+                }
+            }
+        );
     }
 }

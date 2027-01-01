@@ -1,5 +1,10 @@
 package com.khanhnguyen9872.nubiatoolkit.hooks;
 
+import android.content.Context;
+import android.os.Handler;
+
+import java.util.List;
+
 import de.robv.android.xposed.XC_MethodHook;
 import de.robv.android.xposed.XposedBridge;
 import de.robv.android.xposed.XposedHelpers;
@@ -7,36 +12,38 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam;
 
 /**
  * Hook module for "Hide Energy Cube" feature - prevents Energy Cube overlay.
+ * Supports both REDMAGIC OS 10 (createAndShowTips) and REDMAGIC OS 11 (k).
  */
 public class HideEnergyCubeHook extends BaseHook {
-    
+
     @Override
     public boolean shouldHook(LoadPackageParam lpparam) {
         return lpparam.packageName.equals("cn.nubia.gameassist");
     }
-    
+
     @Override
     public void hook(LoadPackageParam lpparam) throws Throwable {
-        hookGameAssistLaunchTips(lpparam);
-    }
-    
-    /**
-     * Hook GameAssistLaunchTips.createAndShowTips() to block Energy Cube overlay creation
-     */
-    private void hookGameAssistLaunchTips(LoadPackageParam lpparam) {
         try {
-            XposedHelpers.findAndHookMethod(
+            Class<?> tipsClass = XposedHelpers.findClass(
                 "cn.nubia.gameassist.tips.GameAssistLaunchTips",
-                lpparam.classLoader,
-                "createAndShowTips",
-                android.content.Context.class,
-                android.os.Handler.class,
-                android.os.Handler.class,
-                String.class,
-                String.class,
-                java.util.List.class,
-                Runnable.class,
-                String.class, // launchWay
+                lpparam.classLoader
+            );
+
+            HookUtils.hookFirstMatchingMethod(
+                tipsClass,
+                new String[]{"createAndShowTips", "k"},
+                tipsClass,
+                new Class<?>[]{
+                    Context.class,
+                    Handler.class,
+                    Handler.class,
+                    String.class,
+                    String.class,
+                    List.class,
+                    Runnable.class,
+                    String.class
+                },
+                true,
                 new XC_MethodHook() {
                     @Override
                     protected void beforeHookedMethod(MethodHookParam param) {
@@ -48,7 +55,8 @@ public class HideEnergyCubeHook extends BaseHook {
                             param.setResult(null);
                         }
                     }
-                });
+                }
+            );
         } catch (Throwable t) {
             XposedBridge.log("HideEnergyCubeHook: createAndShowTips hook failed: " + t.getMessage());
         }

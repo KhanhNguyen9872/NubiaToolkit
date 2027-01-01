@@ -1,6 +1,7 @@
 package com.khanhnguyen9872.nubiatoolkit.hooks;
 
 import android.content.Context;
+
 import java.util.ArrayList;
 
 import de.robv.android.xposed.XC_MethodHook;
@@ -10,22 +11,19 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam;
 
 /**
  * Hook module for "Small Window" feature - allows all apps to open in windowed mode.
+ * Supports both REDMAGIC OS 10 and REDMAGIC OS 11 (R8-obfuscated GameAssist).
  */
 public class SmallWindowHook extends BaseHook {
-    
+
     @Override
     public boolean shouldHook(LoadPackageParam lpparam) {
         return lpparam.packageName.equals("cn.nubia.gameassist");
     }
-    
+
     @Override
     public void hook(LoadPackageParam lpparam) throws Throwable {
-        hookSmallWindow(lpparam);
-    }
-    
-    private void hookSmallWindow(LoadPackageParam lpparam) {
         try {
-            // 1. Bypass Task Support Check
+            // 1. Bypass Task Support Check (unobfuscated in OS 10 & OS 11)
             XposedHelpers.findAndHookMethod(
                 "com.zte.shared.wrapper.ActivityManagerWrapper",
                 lpparam.classLoader,
@@ -42,11 +40,14 @@ public class SmallWindowHook extends BaseHook {
             );
 
             // 2. Bypass Hide List (Blacklist)
-            XposedHelpers.findAndHookMethod(
-                "cn.nubia.gameassist.utils.TilesUtil",
+            // OS 10: TilesUtil.getHideAppList(Context) | OS 11 (v16.5): TilesUtil.k(Context) -> ArrayList
+            HookUtils.hookFirstMatchingMethod(
                 lpparam.classLoader,
-                "getHideAppList",
-                Context.class,
+                "cn.nubia.gameassist.utils.TilesUtil",
+                new String[]{"getHideAppList", "k"},
+                ArrayList.class,
+                new Class<?>[]{Context.class},
+                false,
                 new XC_MethodHook() {
                     @Override
                     protected void beforeHookedMethod(MethodHookParam param) {
@@ -57,41 +58,48 @@ public class SmallWindowHook extends BaseHook {
                 }
             );
 
-            // 3. Force Small Window Feature to be enabled
-            XposedHelpers.findAndHookMethod(
-                "cn.nubia.gameassist.utils.Utils",
+            // 3. Bypass "small window already open" guard (hasWindowReply == "1")
+            // SmallWindowTile checks !Utils.isSmallWindowOpen(mContext) to enable the tile.
+            // OS 10: Utils.isSmallWindowOpen(Context) | OS 11 (v16.5): Utils.P(Context) -> boolean
+            HookUtils.hookFirstMatchingMethod(
                 lpparam.classLoader,
-                "isSmallWindowOpen",
-                Context.class,
+                "cn.nubia.gameassist.utils.Utils",
+                new String[]{"isSmallWindowOpen", "P"},
+                boolean.class,
+                new Class<?>[]{Context.class},
+                false,
                 new XC_MethodHook() {
                     @Override
                     protected void beforeHookedMethod(MethodHookParam param) {
                         if (isEnabled()) {
-                            param.setResult(true);
+                            param.setResult(false);
                         }
                     }
                 }
             );
 
-            // 4. Force Small Window Tile to be active (visible/expandable)
-            XposedHelpers.findAndHookMethod(
-                "cn.nubia.gameassist.dessert.tiles.SmallWindowTile",
-                lpparam.classLoader,
-                "handleUpdateState",
+            // 4. Force Small Window Tile to be active & visible
+            // OS 10: SmallWindowTile.handleUpdateState(QSTile$State, Object), fields value/visible
+            // OS 11 (v16.5): SmallWindowTile.c0(QSTile$State, Object), fields i (value) / a (visible)
+            Class<?> stateClass = XposedHelpers.findClass(
                 "cn.nubia.gameassist.common.QSTile$State",
-                Object.class,
+                lpparam.classLoader
+            );
+            HookUtils.hookFirstMatchingMethod(
+                lpparam.classLoader,
+                "cn.nubia.gameassist.dessert.tiles.SmallWindowTile",
+                new String[]{"handleUpdateState", "c0"},
+                void.class,
+                new Class<?>[]{stateClass, Object.class},
+                true,
                 new XC_MethodHook() {
                     @Override
                     protected void afterHookedMethod(MethodHookParam param) {
                         if (isEnabled()) {
                             Object state = param.args[0];
                             if (state != null) {
-                                // Enable the tile
-                                XposedHelpers.setBooleanField(state, "value", true);
-                                // Make it visible if there's a visible field (usually is)
-                                try {
-                                    XposedHelpers.setBooleanField(state, "visible", true);
-                                } catch (Throwable ignored) {}
+                                HookUtils.setBooleanFieldFirst(state, new String[]{"value", "i"}, true);
+                                HookUtils.setBooleanFieldFirst(state, new String[]{"visible", "a"}, true);
                             }
                         }
                     }
